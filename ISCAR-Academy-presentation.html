@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISCAR Academy – תפיסת הפתרון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a precision-tooling catalogue meets an engineering review - exact, calm, confident.
+IDEA: the indexable carbide insert (rhombus with centre hole) is the motif; ISCAR yellow marks "new capability", cyan marks the system.
+COLOUR/TYPE: navy #0A0F2C + cyan, ISCAR yellow as the single accent; Heebo throughout.
+LAYOUT: one section per slide, sticky section bar, keyboard paging.
+*/
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+--bg:#F6F9FC;--panel:#fff;--ink:#0A0F2C;--muted:#4A5372;--line:#DFE6F0;--navy:#0A0F2C;--cyan:#22A7E0;--cyan-ink:#0B79AE;--soft:#EAF5FC;--chip:#EEF2F9;--yel:#FFC400;--yel-soft:#FFF6D6;--yel-ink:#7A5B00;--ok:#15803D;--warn:#C2410C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,Rubik,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.muted{color:var(--muted)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#22A7E0,#FFC400) 1}
+.bar-in{max-width:1280px;margin:0 auto;padding:0 max(3vw,14px);height:58px;display:flex;align-items:center;gap:22px}
+.bar img{height:26px;flex:none}
+.bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{flex:none;text-decoration:none;font-size:13.5px;color:var(--muted);padding:7px 10px;border-radius:6px;white-space:nowrap}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink);background:var(--chip);outline:none}
+.bar nav a.on{color:var(--cyan-ink);background:var(--soft);font-weight:700}
+.bar .pg{font-size:12.5px;color:var(--muted);flex:none;direction:ltr}
+
+/* sections */
+.sec{min-height:calc(100vh - 61px);display:flex;align-items:center;padding:clamp(36px,5.5vw,76px) max(4.5vw,16px)}
+.sec.alt{background:#fff}
+.sec.dark{background:var(--navy);color:#fff}
+.wrap{width:100%;max-width:1240px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--cyan-ink);margin-bottom:12px}
+.kick::before{content:"";width:22px;height:3px;background:var(--yel);border-radius:2px}
+.dark .kick{color:#7CD3F5}
+.head{margin-bottom:clamp(22px,3vw,38px);max-width:1000px}
+.head h2{font-size:clamp(28px,3.8vw,44px);font-weight:800;letter-spacing:-.01em}
+.head p{margin-top:12px;font-size:clamp(16px,1.5vw,19px);color:var(--muted)}
+.dark .head p{color:#B8C3E6}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.tag.new{background:var(--yel);color:#3b2d00}
+.tag.cy{background:var(--soft);color:var(--cyan-ink)}
+.src{margin-top:18px;font-size:12.5px;color:var(--muted)}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#fff 0%,#EAF5FC 100%);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.logos{display:flex;align-items:center;gap:22px}
+.logos img{height:34px}
+.logos i{width:1px;height:30px;background:var(--line)}
+.hero h1{font-size:clamp(40px,5.8vw,76px);font-weight:800;letter-spacing:-.02em;margin-top:clamp(26px,4.5vw,52px)}
+.hero h1 b{display:block;color:var(--cyan-ink)}
+.hero .sub{margin-top:20px;font-size:clamp(17px,1.7vw,21px);color:var(--muted);max-width:560px}
+.hero .rule{height:4px;width:130px;margin-top:24px;background:linear-gradient(90deg,#22A7E0,#FFC400);border-radius:2px}
+.hero .meta{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;display:block}
+.hint{position:absolute;bottom:14px;inset-inline:0;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* state */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pad{padding:24px 26px}
+.pad h3{font-size:19px;font-weight:700;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.pad h3 i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--cyan)}
+.pad h3 i.y{background:var(--yel)}
+ul.b{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.b li{position:relative;padding-inline-start:20px;color:var(--muted);font-size:15.5px}
+ul.b li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--cyan)}
+ul.b.y li::before{background:var(--yel)}
+.stat{padding:22px 22px 20px}
+.stat .n{font-size:clamp(34px,4vw,50px);font-weight:800;line-height:1;direction:ltr;text-align:right;color:var(--cyan-ink)}
+.stat .l{margin-top:8px;color:var(--muted);font-size:15px}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot .ph{display:flex;gap:6px;padding:9px 12px;background:#F1F4F9;border-bottom:1px solid var(--line)}
+.shot .ph i{width:9px;height:9px;border-radius:50%;background:#CBD3E1}
+.shot .body{padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mini{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11.5px;direction:ltr;background:#fff}
+.mini b{display:block;font-size:12px}
+.mini em{font-style:normal;color:var(--muted);font-size:10.5px}
+.mini .im{height:34px;border-radius:5px;margin-bottom:6px;background:linear-gradient(135deg,#dbe7f3,#bcd0e4)}
+
+/* market table */
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.co{padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.co h3{font-size:18px;font-weight:800;direction:ltr;text-align:right}
+.co .t{font-size:13px;color:var(--cyan-ink);font-weight:700}
+.co p{font-size:14.5px;color:var(--muted)}
+.co .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.on{background:var(--soft);color:var(--cyan-ink);font-weight:700}
+
+/* insights */
+.ins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.insc{padding:22px;border-top:4px solid var(--cyan)}
+.insc:nth-child(4){border-top-color:var(--yel)}
+.insc .no{font-size:13px;font-weight:800;color:var(--cyan-ink);direction:ltr;text-align:right}
+.insc h3{font-size:19px;font-weight:800;margin:6px 0 8px}
+.insc p{font-size:15px;color:var(--muted)}
+.white{margin-top:22px;padding:24px 28px;border-radius:14px;background:var(--navy);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.white .k{font-size:13px;font-weight:700;color:var(--yel);letter-spacing:.04em}
+.white h3{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin-top:4px}
+.white p{color:#B8C3E6;font-size:15.5px;margin-top:6px}
+.white svg{width:92px;height:92px}
+
+/* vision */
+.aud{padding:26px;position:relative;overflow:hidden}
+.aud svg{width:46px;height:46px;margin-bottom:10px}
+.aud h3{font-size:21px;font-weight:800}
+.aud .s{color:var(--cyan-ink);font-weight:600;font-size:15px;margin:2px 0 10px}
+.aud p{font-size:15px;color:var(--muted)}
+.value{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.value div{padding:18px 20px;border-inline-end:1px solid var(--line)}
+.value div:last-child{border-inline-end:0}
+.value b{display:block;font-size:16px;margin-bottom:4px}
+.value span{font-size:14px;color:var(--muted)}
+
+/* demo frame */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+.tabs button:hover{border-color:var(--cyan)}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs button:focus-visible,.lang button:focus-visible,.opt:focus-visible,.pill:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+.win{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,15,44,.35)}
+.win .chrome{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#F1F4F9;border-bottom:1px solid var(--line)}
+.win .dots{display:flex;gap:6px}.win .dots i{width:10px;height:10px;border-radius:50%;background:#CBD3E1}
+.win .url{flex:1;direction:ltr;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:12.5px;color:var(--muted)}
+.lang{display:flex;gap:4px;direction:ltr}
+.lang button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:5px;padding:2px 7px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.app{padding:22px;min-height:430px;font-size:14.5px}
+.app[dir=ltr]{font-family:Heebo,Arial,sans-serif}
+.scr{display:none}.scr.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.ahead h4{font-size:22px;font-weight:800}
+.srch{border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--muted);font-size:13.5px;min-width:200px;background:#F8FAFD}
+.fl{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.pill{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+.pill.on{background:var(--soft);border-color:var(--cyan);color:var(--cyan-ink);font-weight:700}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cc{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:.2s}
+.cc:hover{transform:translateY(-3px);box-shadow:0 10px 20px -12px rgba(10,15,44,.4)}
+.cc .im{height:74px;position:relative;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.cc .im svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.cc .tx{padding:10px 12px 12px}
+.cc .lv{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cc b{display:block;font-size:14.5px;margin:1px 0 8px}
+.pb{height:5px;border-radius:3px;background:var(--chip);overflow:hidden}
+.pb i{display:block;height:100%;background:var(--cyan)}
+.st{font-size:11.5px;margin-top:6px;color:var(--muted)}
+.st.done{color:var(--ok);font-weight:700}
+.cp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.cp h4{font-size:28px;font-weight:800;margin:6px 0 4px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 14px;font-size:13px;color:var(--muted)}
+.meta span{background:var(--chip);padding:3px 10px;border-radius:999px}
+.obj{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.obj li::before{content:"✓";color:var(--ok);font-weight:800;margin-inline-end:8px}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn.y{background:var(--yel);color:#2b2100}
+.btn.sm{padding:7px 12px;font-size:13px}
+.syl{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.syl div{padding:9px 12px;display:flex;gap:10px;align-items:center;font-size:13.5px;border-bottom:1px solid var(--line)}
+.syl div:last-child{border-bottom:0}
+.syl em{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.syl .ok em{background:var(--ok);color:#fff}
+.syl .cur{background:var(--soft)}
+.syl .cur em{background:var(--cyan);color:#fff}
+.lp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px}
+.vid{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#0A0F2C,#17306b);position:relative;display:grid;place-items:center;color:#fff;overflow:hidden}
+.vid .play{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;border:2px solid rgba(255,255,255,.6)}
+.vid .cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-size:13px;background:rgba(0,0,0,.45);padding:3px 8px;width:max-content;max-width:90%;margin-inline:auto;border-radius:4px}
+.vid .bar2{position:absolute;bottom:0;inset-inline:0;height:4px;background:rgba(255,255,255,.2)}
+.vid .bar2 i{display:block;width:38%;height:100%;background:var(--yel)}
+.lpbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.q{max-width:640px}
+.q h4{font-size:19px;font-weight:700;margin:6px 0 14px;line-height:1.35}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.opt:hover{border-color:var(--cyan)}
+.opt.right{background:#E8F6EE;border-color:var(--ok)}
+.opt.wrong{background:#FDEDE7;border-color:var(--warn)}
+.expl{display:none;margin-top:10px;padding:12px 14px;background:var(--soft);border-radius:9px;font-size:14px}
+.expl.on{display:block}
+.cert{max-width:640px;margin:0 auto;border:2px solid var(--navy);border-radius:6px;padding:8px;background:#fff}
+.cert .in2{border:1px solid #B9C4D8;padding:26px 30px;text-align:center;position:relative;direction:ltr;background:linear-gradient(180deg,#fff,#F6F9FC)}
+.cert .in2::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:linear-gradient(90deg,var(--cyan),var(--yel))}
+.cert h5{margin:6px 0 2px;font-size:12px;letter-spacing:.24em;color:var(--muted);font-weight:700}
+.cert .nm{font-size:26px;font-weight:800;margin:10px 0 2px}
+.cert .cn{font-size:17px;color:var(--cyan-ink);font-weight:700}
+.cert .ft{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:11.5px;color:var(--muted);text-align:left}
+.qr{width:54px;height:54px}
+.side{display:grid;gap:12px}
+.side .card{padding:16px 18px}
+.side h4{font-size:15px;font-weight:800;margin-bottom:8px}
+.side p,.side li{font-size:13.5px;color:var(--muted)}
+.side ul{margin:0;padding-inline-start:18px;display:grid;gap:5px}
+.disc{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* admin */
+.adm{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:420px;direction:ltr;font-size:13.5px}
+.adm aside{background:#0F1633;color:#C9D2F0;padding:16px 12px}
+.adm aside b{display:block;color:#fff;font-size:14px;margin:0 8px 14px}
+.adm aside a{display:block;padding:8px 10px;border-radius:7px;margin-bottom:2px;text-decoration:none;font-size:13px}
+.adm aside a.on{background:rgba(34,167,224,.2);color:#fff}
+.adm main{padding:18px 20px;background:#fff}
+.adm .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.adm h4{font-size:18px;font-weight:800}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+table.t th{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+table.t td:first-child,table.t th:first-child{text-align:left;font-weight:700}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%}
+.dot.p{background:var(--ok)}.dot.d{background:var(--yel)}.dot.m{background:#fff;border:2px dashed #B6C0D3}
+.leg{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:12px;direction:rtl;flex-wrap:wrap}
+.leg span{display:inline-flex;gap:6px;align-items:center}
+.ed{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ed label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:700}
+.ed div div{border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:#F8FAFD;font-size:12.5px}
+
+
+.adm aside button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;color:#C9D2F0;padding:8px 10px;border-radius:7px;margin-bottom:2px;font-size:13px;cursor:pointer}
+.adm aside button:hover{background:rgba(255,255,255,.08)}
+.adm aside button.on{background:rgba(34,167,224,.25);color:#fff}
+.adm aside button:focus-visible,.adm main button:focus-visible,.adm input:focus-visible,.adm select:focus-visible,.adm textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.ap{display:none}.ap.on{display:block;animation:fade .3s ease}
+table.t td button{background:none;border:0;padding:4px;cursor:pointer;border-radius:6px}
+table.t td button:hover{background:var(--chip)}
+.tip{color:var(--cyan-ink);font-weight:700}
+.ed2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.form label,.qadd label{display:block;font-size:11px;color:var(--muted);margin:10px 0 3px;font-weight:700}
+.form input[type=text],.form textarea,.form select,.form .row2 input,.qadd input{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:#fff;color:var(--ink)}
+.form .row2{display:grid;grid-template-columns:70px 1fr;gap:8px}
+.up{display:flex;gap:10px;align-items:center}
+.pub{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.prev{background:#F1F4F9;border-radius:12px;padding:14px}
+.prev .pl{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin-bottom:8px}
+.prev .pc{background:#fff;border-radius:10px;padding:14px;border:1px solid var(--line)}
+.prev h5{margin:0 0 4px;font-size:17px;font-weight:800}
+.prev p{font-size:13px;color:var(--muted)}
+.pm{display:flex;gap:10px;align-items:center;font-size:13px}
+.qi{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:13px;animation:fade .3s}
+.qi b{display:block;margin-bottom:3px}.qi .ok{color:var(--ok);font-weight:700}
+.qadd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.qadd input:nth-child(3){grid-column:1/-1}
+.mail{border:1px solid var(--line);border-radius:12px;padding:18px 20px;max-width:560px;background:#fff;box-shadow:0 8px 22px -16px rgba(10,15,44,.5)}
+.mail .mh{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;font-size:13px;flex-wrap:wrap}
+.mail p{font-size:14px;margin-bottom:14px;white-space:pre-line}
+.mail[dir=rtl]{text-align:right}
+
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wy{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.wy .n{font-size:13px;font-weight:800;color:var(--cyan-ink);direction:ltr;text-align:right}
+.wy h3{font-size:18px;font-weight:800}
+.vs{font-size:14px;color:var(--muted);padding:10px 12px;border-radius:9px;background:#F1F4F9}
+.vs span:first-child{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;margin-bottom:2px;color:var(--muted)}
+.vs.on{background:var(--soft);color:var(--ink)}
+.vs.on span:first-child{color:var(--cyan-ink)}
+@media (max-width:1080px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.ed2{grid-template-columns:1fr}}
+@media (max-width:720px){.why{grid-template-columns:1fr}}
+/* arch */
+.arch{padding:10px;background:#fff}
+.arch svg{width:100%;height:auto;display:block}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:13px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{background:#F1F4F9;font-size:14px}
+.cmp th.us,.cmp td.us{background:var(--soft)}
+.cmp .r{direction:ltr;letter-spacing:2px;color:var(--cyan-ink);font-size:13px;white-space:nowrap}
+.cmp small{display:block;color:var(--muted);font-size:13px;margin-top:2px;letter-spacing:0;direction:rtl}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.idea{padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;position:relative;transition:.2s}
+.idea:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(10,15,44,.5)}
+.idea svg{width:38px;height:38px}
+.idea h3{font-size:17px;font-weight:800;line-height:1.25}
+.idea p{font-size:14px;color:var(--muted)}
+.idea .imp{font-size:13px;color:var(--ink);padding-top:8px;margin-top:auto;border-top:1px dashed var(--line)}
+.idea .imp b{color:var(--yel-ink)}
+.idea .top{display:flex;justify-content:space-between;align-items:center}
+.note{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--yel-soft);color:#4a3800;font-size:14px;border:1px solid #F3DD8A}
+
+/* process */
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.ph{padding:20px;position:relative;border-top:5px solid var(--cyan)}
+.ph:nth-child(2){border-top-color:#3B7FD8}.ph:nth-child(3){border-top-color:#6D5BD0}.ph:nth-child(4){border-top-color:var(--yel)}
+.ph .wk{font-size:12.5px;font-weight:800;color:var(--cyan-ink);direction:ltr;text-align:right}
+.ph h3{font-size:19px;font-weight:800;margin:4px 0 10px}
+.ph ul{margin:0;padding-inline-start:18px;display:grid;gap:5px;font-size:14px;color:var(--muted)}
+.ph .dod{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+.ph .dod b{color:var(--ok)}
+
+/* gantt */
+.gantt{padding:18px 20px 14px;overflow-x:auto}
+.g{display:grid;grid-template-columns:230px repeat(9,minmax(54px,1fr));gap:0;direction:rtl;min-width:780px}
+.g .h{font-size:12px;font-weight:800;color:var(--muted);text-align:center;padding:6px 0;border-bottom:2px solid var(--line);direction:ltr}
+.g .rl{font-size:13.5px;padding:7px 0;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.g .rl i{width:8px;height:8px;border-radius:2px;flex:none}
+.g .cell{border-bottom:1px solid var(--line);border-inline-start:1px dashed #E7EDF5;position:relative;min-height:36px}
+.g .bar3{position:absolute;top:9px;bottom:9px;inset-inline:-1px}
+.g .ph-row{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--cyan-ink);padding:9px 0 3px;letter-spacing:.04em}
+.ms{position:absolute;top:50%;width:18px;height:18px;transform:translateY(-50%) rotate(45deg);background:var(--yel);border:2px solid #fff;box-shadow:0 0 0 1.5px #b88f00;z-index:2}
+.gl{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.gl span{display:inline-flex;gap:7px;align-items:center}
+.gl i{width:14px;height:10px;border-radius:3px}
+.dep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.dep .card{padding:14px 16px;font-size:14px}
+.dep b{display:block;color:var(--yel-ink);font-size:13px;direction:ltr;text-align:right;margin-bottom:3px}
+
+/* price */
+.tot{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.tot .big{font-size:clamp(46px,6.4vw,84px);font-weight:800;direction:ltr;letter-spacing:-.02em;line-height:1}
+.tot .big span{color:var(--cyan-ink)}
+.stack{display:flex;height:56px;border-radius:12px;overflow:hidden;margin:20px 0 6px;direction:rtl;border:1px solid var(--line)}
+.stack button{flex:none;border:0;border-inline-end:2px solid #fff;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:grid;place-items:center;transition:filter .2s}
+.stack button:last-child{border-inline-end:0}
+.stack button:hover,.stack button.on{filter:brightness(1.12)}
+.stack button:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.pt{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pt th,.pt td{padding:13px 16px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);font-size:14.5px}
+.pt th{background:#F1F4F9;font-size:13px;color:var(--muted)}
+.pt tr.row{cursor:pointer;transition:background .15s}
+.pt tr.row:hover,.pt tr.row.on{background:var(--soft)}
+.pt tr:last-child td{border-bottom:0}
+.pt .m{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px}
+.pt .m i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
+.pt td.am{font-weight:800;direction:ltr;text-align:right;white-space:nowrap;font-size:16px}
+.pt td.pc{direction:ltr;text-align:right;color:var(--muted);white-space:nowrap}
+.pt .acc{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.pt tfoot td{background:var(--navy);color:#fff;font-weight:800;border:0}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.terms .card{padding:18px 22px}
+.terms h4{font-size:16px;margin-bottom:8px;font-weight:800}
+.terms li{font-size:14px;color:var(--muted)}
+.terms ul{margin:0;padding-inline-start:18px;display:grid;gap:5px}
+
+/* needs & next */
+.need{padding:20px 22px}
+.need .w{font-size:12.5px;font-weight:800;color:var(--yel-ink);direction:ltr;text-align:right}
+.need h3{font-size:18px;font-weight:800;margin:3px 0 6px}
+.need p{font-size:14.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;position:relative}
+.step{padding:0 14px;position:relative}
+.step::before{content:"";position:absolute;top:19px;inset-inline:0;height:2px;background:rgba(255,255,255,.25)}
+.step:first-child::before{inset-inline-start:50%}
+.step:last-child::before{inset-inline-end:50%}
+.step .n{position:relative;width:40px;height:40px;border-radius:50%;background:var(--yel);color:#2b2100;font-weight:800;display:grid;place-items:center;margin:0 auto 12px;z-index:1}
+.step h3{font-size:17px;text-align:center;font-weight:800}
+.step p{font-size:14px;color:#B8C3E6;text-align:center;margin-top:5px}
+.deadline{margin-top:30px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:16px 22px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.06)}
+.deadline b{color:var(--yel);font-size:19px}
+.foot{margin-top:28px;text-align:center;color:#8f9bc4;font-size:13px}
+
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.scr.on{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+ .grid4,.ideas,.phases,.ins{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mk,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .demo{grid-template-columns:1fr}.value{grid-template-columns:repeat(2,1fr)}
+ .dep{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr);row-gap:24px}
+}
+@media (max-width:720px){
+ .hero .wrap,.grid2,.mk,.grid3,.grid4,.ideas,.phases,.ins,.terms,.cp,.dep,.white{grid-template-columns:1fr}
+ .cg{grid-template-columns:repeat(2,1fr)}.lp{grid-template-columns:1fr}
+ .value{grid-template-columns:1fr}.value div{border-inline-end:0;border-bottom:1px solid var(--line)}
+ .steps{grid-template-columns:1fr}.step::before{display:none}
+ .bar .pg{display:none}.sec{min-height:auto}
+ .pt thead{display:none}.pt tr{display:block;padding:8px 0}.pt td{display:block;border:0;padding:4px 16px}
+ .adm{grid-template-columns:1fr}.adm aside{display:none}.ed{grid-template-columns:1fr}
+}
+@media print{.bar{display:none}.sec{min-height:auto;break-after:page}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <img src="data:image/png;base64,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" alt="ISCAR" class="blogo">
+  <nav id="nav" aria-label="ניווט במצגת">
+    <a href="#hero">פתיחה</a><a href="#state">נקודת מוצא</a><a href="#market">מחקר שוק</a><a href="#why">למה לעבור</a><a href="#vision">העיקרון</a><a href="#demo">חוויית הלומד</a><a href="#admin">ניהול (דמו)</a><a href="#arch">ארכיטקטורה</a><a href="#ideas">יכולות חדשות</a><a href="#process">תהליך</a><a href="#timeline">לו״ז</a><a href="#price">אבני דרך</a><a href="#next">צעדים</a>
+  </nav>
+  <span class="pg" id="pg">1 / 14</span>
+</div></header>
+
+<!-- 1 HERO -->
+<section class="sec hero" id="hero"><div class="wrap">
+  <div>
+    <div class="logos"><img src="data:image/png;base64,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" alt="ISCAR"></div>
+    <h1>ISCAR Academy<b>מאזור לימוד לפלטפורמת ידע גלובלית</b></h1>
+    <p class="sub">תפיסת הפתרון להחלפת אזור ה-<span class="en">E-learning</span> ובניית מערכת <span class="en">LMS</span> על <span class="en">Wix Headless</span>, עם ניהול מלא מתוך דאשבורד <span class="en">Wix</span>.</p>
+    <div class="rule"></div>
+    <div class="meta"><span class="tag cy">מוצג להנהלת ISCAR</span><span class="tag">דצמבר 2026</span><span class="tag new">שם עבודה: ISCAR Academy</span></div>
+  </div>
+  <svg viewBox="0 0 560 480" role="img" aria-label="תבנית של לוחית חיתוך עם שכבות המערכת: תוכן, חוויה, זהות ושפות">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22A7E0"/><stop offset="1" stop-color="#0B79AE"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17306b"/><stop offset="1" stop-color="#0A0F2C"/></linearGradient>
+    </defs>
+    <g transform="translate(280 250)">
+      <g transform="translate(0 70)"><path d="M0 -150 L210 0 L0 150 L-210 0Z" fill="#DCEAF6" stroke="#B9CFE4" stroke-width="2"/></g>
+      <g transform="translate(0 30)"><path d="M0 -150 L210 0 L0 150 L-210 0Z" fill="url(#g2)"/></g>
+      <g transform="translate(0 -12)"><path d="M0 -150 L210 0 L0 150 L-210 0Z" fill="url(#g1)"/><path d="M0 -150 L210 0 L0 150 L-210 0Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" transform="scale(.82)"/></g>
+      <g transform="translate(0 -12)"><circle r="40" fill="#0A0F2C"/><circle r="40" fill="none" stroke="#FFC400" stroke-width="5"/><circle r="12" fill="#FFC400"/></g>
+      <g font-family="Heebo,Arial" font-weight="800" text-anchor="middle">
+        <text x="-118" y="-8" fill="#fff" font-size="17" direction="ltr">SSO</text>
+        <text x="118" y="-8" fill="#fff" font-size="17" direction="ltr">20 LANG</text>
+        <text x="0" y="-92" fill="#fff" font-size="15" direction="ltr">COURSES</text>
+        <text x="0" y="86" fill="#fff" font-size="15" direction="ltr">CERTIFIED</text>
+      </g>
+    </g>
+  </svg>
+</div><div class="hint">אפשר לנווט עם המקשים ← → או בלחיצה על התפריט</div></section>
+
+<!-- 2 STATE -->
+<section class="sec alt" id="state"><div class="wrap">
+  <div class="head rv"><div class="kick">נקודת מוצא</div><h2>מערכת למידה שעובדת ונאהבת, וצומחת מהר מהתשתית שלה</h2>
+  <p>ISCAR בנתה מערכת LMS פנימית על <span class="en">WordPress</span> שהמשתמשים מכירים ואוהבים. השאלה היא לא מה לשנות בחוויה, אלא על איזו תשתית כדאי שהיא תעמוד בשנים הבאות.</p></div>
+  <div class="grid3 rv">
+    <div class="card stat"><div class="n">8</div><div class="l">קורסים פעילים: <span class="en">Threading, Groove Turn, Hole Making, Turning, Parting, Milling, Cutting Edge Materials, PCD</span></div></div>
+    <div class="card stat"><div class="n">2026</div><div class="l">קורס ה-<span class="en">PCD</span> המתקדם נוסף במאי 2026: התוכן ממשיך לגדול, וכל קורס חדש הוא עוד עבודה לצוות</div></div>
+    <div class="card stat"><div class="n">20</div><div class="l">שפות ביעד של הפלטפורמה החדשה, לעומת ממשק באנגלית בעמודים הציבוריים שנסרקו</div></div>
+  </div>
+  <div class="grid2 rv" style="margin-top:18px">
+    <div class="card pad"><h3><i></i>מה שמור ונשאר</h3><ul class="b">
+      <li>מבנה הקורסים: רמה, משך, שיעורים וחידון</li>
+      <li>התוכן המקצועי, כולל הקישור למוצרי ISCAR בתוך השיעורים</li>
+      <li>החוויה שהלומדים מכירים, ומערכת העיצוב של ISCAR</li>
+    </ul></div>
+    <div class="card pad"><h3><i class="y"></i>האתגרים האופייניים למערכת WordPress בהתאמה אישית</h3><ul class="b y">
+      <li>עדכוני ליבה, תוספים וגרסאות <span class="en">PHP</span>, אבטחה ואחסון באחריות הצוות</li>
+      <li>תשתית נפרדת מחשבון ה-<span class="en">Wix Enterprise</span> של החברה</li>
+      <li>תרגום ל-20 שפות וניהול תוכן שוטף דורשים בדרך כלל תוספים ופיתוח</li>
+      <li>תלות בידע של מפתחים מעטים</li>
+    </ul></div>
+  </div>
+  <p class="src">מקור: סקירת אזור ה-LMS הציבורי באתר ISCAR (iscar.com/lms), דצמבר 2026. החלק על האתגרים מתאר מגמות כלליות של מערכות WordPress מותאמות, ויש לאמת אותו מול הצוות הטכני של ISCAR.</p>
+</div></section>
+
+<!-- 3 MARKET -->
+<section class="sec" id="market"><div class="wrap">
+  <div class="head rv"><div class="kick">מחקר שוק</div><h2>כך מובילי התעשייה בונים אקדמיה דיגיטלית</h2>
+  <p>סקרנו את אזורי הלמידה הציבוריים של יצרני כלי חיתוך ושל ספקי טכנולוגיית <span class="en">CNC</span> מובילים.</p></div>
+  <div class="mk rv">
+    <div class="card co"><h3>Sandvik Coromant Academy</h3><div class="t">הרחבה והעומק הגדולים ביותר</div>
+      <p>קורס <span class="en">Metal Cutting</span> חינמי: 9 פרקים ו-75 קורסים קצרים, 16–24 שעות. בחירת פרקים לפי רמה, תעודת סיום, ובחינות הערכת ידע. כתוביות ב-20 שפות בסרטון ההדגמה.</p>
+      <div class="chips"><span class="chip on">חינמי</span><span class="chip on">תעודה</span><span class="chip on">רב-לשוני</span><span class="chip">מבחני הערכה</span><span class="chip">מרכזי הדרכה</span></div></div>
+    <div class="card co"><h3>Mitsubishi Materials</h3><div class="t">חינמי + הדרכה לפי דרישה</div>
+      <p>11 קורסי <span class="en">e-learning</span> חינמיים (חריטה, כרסום, קידוח, הברגה, חומרים) עם תעודה להדפסה לכל קורס. הדרכות <span class="en">On-demand</span> 24/7, ומרכז <span class="en">MTEC</span> להדרכת מפיצים. אתר <span class="en">MTEC</span> עצמו בנוי על <span class="en">Wix</span>.</p>
+      <div class="chips"><span class="chip on">חינמי</span><span class="chip on">תעודה לכל קורס</span><span class="chip on">On-demand</span><span class="chip">הדרכת מפיצים</span></div></div>
+    <div class="card co"><h3>Kennametal Knowledge Center</h3><div class="t">הדרכה פרונטלית גלובלית</div>
+      <p>חמישה מרכזי הדרכה (ארה״ב, גרמניה, סין, טורקיה, הודו) עם תוכן אחיד בעולם, בחירת אזור, ומעבדות להדגמות חיות. הדגש על מומחי יישום ועל שיפור פרודוקטיביות בשטח.</p>
+      <div class="chips"><span class="chip on">תוכן אחיד גלובלית</span><span class="chip">5 מרכזים</span><span class="chip">הדגמות חיות</span></div></div>
+    <div class="card co"><h3>Haas Certification</h3><div class="t">הסמכה לתפקיד</div>
+      <p>תוכנית הסמכה מקוונת וחינמית, מבוססת תפקיד: <span class="en">Basic Mill Operator</span> ו-<span class="en">Basic Lathe Operator</span>, עם מבחן מסכם. מכוונת ישירות למפעילי מכונות.</p>
+      <div class="chips"><span class="chip on">מסלול לפי תפקיד</span><span class="chip on">מבחן והסמכה</span><span class="chip">חינמי</span></div></div>
+    <div class="card co"><h3>Siemens SITRAIN</h3><div class="t">קטלוג הדרכה + עוזר AI</div>
+      <p>פורטל <span class="en">LMS</span> עם קטלוג הכשרות לפי משפחות מוצרים (<span class="en">SINUMERIK</span>), ועוזר חכם (<span class="en">Ask AI</span>) באזור ההדרכה.</p>
+      <div class="chips"><span class="chip on">קטלוג לפי מוצר</span><span class="chip on">עוזר AI</span></div></div>
+    <div class="card co"><h3>Seco Tools</h3><div class="t">הכשרות מקצועיות</div>
+      <p>אזור <span class="en">Education &amp; Training</span> שמציג תוכניות הכשרה מקצועיות וקורסים טכניים לחיזוק מיומנויות חיתוך מתכת.</p>
+      <div class="chips"><span class="chip">קורסים טכניים</span><span class="chip">תוכניות הכשרה</span></div></div>
+  </div>
+  <p class="src">מקורות: אתרי החברות הציבוריים (sandvik.coromant.com/academy, mtectraining.info, kennametal.com/training, learn.haascnc.com, siemens.com/sitrain, secotools.com), נכון לדצמבר 2026. מידע ציבורי בלבד; ייתכנו יכולות נוספות מאחורי הרשמה.</p>
+</div></section>
+
+<!-- 4 INSIGHTS -->
+<section class="sec alt" id="insights"><div class="wrap">
+  <div class="head rv"><div class="kick">מה למדנו</div><h2>ארבע תובנות מהשוק, ומקום פנוי אחד</h2></div>
+  <div class="ins rv">
+    <div class="card insc"><div class="no">01</div><h3>ידע פתוח הוא מנוע מוניטין</h3><p>המובילים מציעים למידה חינמית בתמורה להרשמה. זו חשיפה למותג, וגם נכס שיווקי שבונה אמון עם מי שמחליט על רכש כלים.</p></div>
+    <div class="card insc"><div class="no">02</div><h3>תעודה היא המטבע</h3><p>סיום קורס מתורגם לתעודה, ולעיתים להסמכה. תעודה שאפשר לאמת בקישור ציבורי הופכת למסמך שלומדים גאים להציג.</p></div>
+    <div class="card insc"><div class="no">03</div><h3>גלובלי באמת = רב-לשוני</h3><p>הידע חוצה גבולות, והמפעיל בשטח לומד בשפת האם. שפה ו-<span class="en">RTL</span> הם תשתית מהיום הראשון, לא תוספת.</p></div>
+    <div class="card insc"><div class="no">04</div><h3>דיגיטלי + פיזי = שלם</h3><p>מרכזי הדרכה, וובינרים והדרכות מפיצים משלימים את הלמידה העצמית. הפלטפורמה צריכה להיות נקודת המפגש של שני העולמות.</p></div>
+  </div>
+  <div class="white rv">
+    <svg viewBox="0 0 92 92" aria-hidden="true"><path d="M46 6 L86 46 L46 86 L6 46Z" fill="none" stroke="#FFC400" stroke-width="3"/><circle cx="46" cy="46" r="12" fill="#FFC400"/></svg>
+    <div><div class="k">המקום הפנוי</div><h3>לחבר בין הלמידה למוצר, למפיץ ולנתונים</h3>
+    <p>ברוב האתרים שסקרנו, הלמידה עומדת בנפרד מהקטלוג, מהמפיצים ומהנתונים העסקיים. פלטפורמה שמחברת בין שיעור, כלי ISCAR מתאים וקהילת מפיצים נותנת ל-ISCAR יתרון שלא מבוסס רק על כמות הקורסים.</p></div>
+  </div>
+</div></section>
+
+<!-- WHY -->
+<section class="sec" id="why"><div class="wrap">
+  <div class="head rv"><div class="kick">למה לעבור</div><h2>שישה טיעונים למעבר ל-Wix, בלי לשנות את מה שעובד</h2>
+  <p>ההשקעה היא במעבר תשתית: אותה חוויה ואותו תוכן, על פלטפורמה שהארגון כבר מחזיק ומנהל.</p></div>
+  <div class="why rv">
+    <div class="card wy"><div class="n">01</div><h3>אבטחה ותחזוקה בניהול Wix</h3>
+      <div class="vs"><span>היום, בדרך כלל</span>עדכוני ליבה, תוספים ו-<span class="en">PHP</span>, אחסון ואבטחה באחריות הצוות</div>
+      <div class="vs on"><span>על Wix</span>תשתית, אבטחה, <span class="en">SSL</span> וגיבויים מנוהלים בחשבון ה-<span class="en">Enterprise</span></div></div>
+    <div class="card wy"><div class="n">02</div><h3>ביצועים ויציבות גלובליים</h3>
+      <div class="vs"><span>היום, בדרך כלל</span>כוונון ידני של מטמון, מדיה ועומסים</div>
+      <div class="vs on"><span>על Wix</span>תשתית גלובלית, ואופטימיזציית <span class="en">Core Web Vitals</span> ומדיה כחלק מהפרויקט</div></div>
+    <div class="card wy"><div class="n">03</div><h3>צוות התוכן עצמאי</h3>
+      <div class="vs"><span>היום, בדרך כלל</span>שינויים מבניים עוברים דרך מפתח</div>
+      <div class="vs on"><span>על Wix</span>דפי דאשבורד ייעודיים ליצירת קורסים, שיעורים ושאלות, כולל העלאת סרטונים</div></div>
+    <div class="card wy"><div class="n">04</div><h3>20 שפות כתשתית</h3>
+      <div class="vs"><span>היום, בדרך כלל</span>תוספי תרגום ופיתוח לכל שפה</div>
+      <div class="vs on"><span>על Wix</span>גרסת שפה לכל קורס, <span class="en">RTL</span> ו-<span class="en">hreflang</span> במודל הנתונים</div></div>
+    <div class="card wy"><div class="n">05</div><h3>מערכת אחת, בלי טלאים</h3>
+      <div class="vs"><span>היום, בדרך כלל</span>משתמשים, מיילים ותוכן במערכות נפרדות</div>
+      <div class="vs on"><span>על Wix</span><span class="en">CMS</span>, משתמשים, אוטומציות ומיילים בחשבון אחד, עם כניסה אחודה (<span class="en">SSO</span>)</div></div>
+    <div class="card wy"><div class="n">06</div><h3>פחות תלות ויותר מקום לצמוח</h3>
+      <div class="vs"><span>היום, בדרך כלל</span>ידע מרוכז אצל מעטים, והרחבה כרוכה בפיתוח</div>
+      <div class="vs on"><span>על Wix</span>תשתית סטנדרטית עם <span class="en">API</span> פתוח, שמוכנה ל-<span class="en">AI</span>, אנליטיקה וחיבור לקטלוג</div></div>
+  </div>
+  <div class="white rv" style="margin-top:20px">
+    <svg viewBox="0 0 92 92" aria-hidden="true"><path d="M46 6 L86 46 L46 86 L6 46Z" fill="none" stroke="#FFC400" stroke-width="3"/><circle cx="46" cy="46" r="12" fill="#FFC400"/></svg>
+    <div><div class="k">העיקרון המנחה</div><h3>מעבר תשתית, לא שינוי חוויה</h3>
+    <p>מבנה הקורסים, התוכן והעיצוב נשארים. התוכן הקיים (8 קורסים) עובר כמות שהוא, והכתובות הישנות מופנות אוטומטית.</p></div>
+  </div>
+</div></section>
+
+<!-- 5 VISION -->
+<section class="sec" id="vision"><div class="wrap">
+  <div class="head rv"><div class="kick">העיקרון</div><h2>אותה חוויה מוכרת, על תשתית שמאפשרת יותר</h2>
+  <p>המערכת החדשה ממשיכה לשרת את אותם שלושה קהלים, ופותחת להם דרכים חדשות להתקדם.</p></div>
+  <div class="grid3 rv">
+    <div class="card aud"><svg viewBox="0 0 46 46" fill="none" stroke="#0B79AE" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="14" width="34" height="22" rx="3"/><path d="M14 14V8h18v6M16 26h14M23 20v12"/></svg>
+      <h3>מפעילי CNC</h3><div class="s">לומדים בקצב שלהם, מהטלפון בשטח</div><p>שיעורים קצרים, סרטונים ומדריכי <span class="en">PDF</span>, התקדמות שנשמרת, תזכורת להמשך, ותעודה בסיום. הכול בשפת האם, כולל <span class="en">RTL</span>.</p></div>
+    <div class="card aud"><svg viewBox="0 0 46 46" fill="none" stroke="#0B79AE" stroke-width="2.4" stroke-linejoin="round"><circle cx="23" cy="23" r="8"/><path d="M23 6v6M23 34v6M6 23h6M34 23h6M11 11l4 4M31 31l4 4M35 11l-4 4M15 31l-4 4"/></svg>
+      <h3>מהנדסי ייצור</h3><div class="s">עומק טכני, ממסלול בסיסי למתקדם</div><p>מסלולי למידה עם דרישות קדם, חידונים עם הסברים ובנק שאלות, וספריית מסמכים, מדריכים ופרסומים שאפשר לחפש.</p></div>
+    <div class="card aud"><svg viewBox="0 0 46 46" fill="none" stroke="#0B79AE" stroke-width="2.4" stroke-linejoin="round"><circle cx="14" cy="16" r="5"/><circle cx="32" cy="16" r="5"/><path d="M5 36c0-6 4-10 9-10s9 4 9 10M23 36c0-6 4-10 9-10s9 4 9 10"/></svg>
+      <h3>מפיצים ושותפים</h3><div class="s">צוותי מכירות שמכירים את המוצר לעומק</div><p>כניסה עם הזהות הארגונית של ISCAR, חשבון נוצר אוטומטית בכניסה הראשונה, ותעודות עם מספר ייחודי שאפשר לאמת.</p></div>
+  </div>
+  <div class="value rv">
+    <div><b>חוויה מוכרת</b><span>אותו מבנה, אותו תוכן, אותו עיצוב</span></div>
+    <div><b>תשתית בבעלות ISCAR</b><span>על חשבון ה-<span class="en">Wix Enterprise</span> הקיים, בלי רישיון נוסף</span></div>
+    <div><b>צוות תוכן עצמאי</b><span>קורסים, שיעורים ושפות מנוהלים מדאשבורד</span></div>
+    <div><b>בסיס להמשך</b><span>מוכן ל-<span class="en">AI</span>, אנליטיקה ושילוב קטלוג</span></div>
+  </div>
+</div></section>
+
+<!-- 6 DEMO -->
+<section class="sec alt" id="demo"><div class="wrap">
+  <div class="head rv"><div class="kick">חוויית הלומד</div><h2>הלומדים ימשיכו להכיר את המערכת, עם תוספות שקטות</h2>
+  <p>המסכים נבנים לפי מערכת העיצוב והפונקציונליות הקיימות. השינוי הנראה לעין הוא בעיקר ריבוי שפות, כניסה אחודה ותעודה עם אימות. הדוגמה להמחשה בלבד.</p></div>
+  <div class="tabs rv" role="tablist" id="dtabs">
+    <button role="tab" aria-selected="true" data-s="s1">קטלוג קורסים</button>
+    <button role="tab" aria-selected="false" data-s="s2">עמוד קורס</button>
+    <button role="tab" aria-selected="false" data-s="s3">נגן שיעור</button>
+    <button role="tab" aria-selected="false" data-s="s4">חידון</button>
+    <button role="tab" aria-selected="false" data-s="s5">תעודה</button>
+  </div>
+  <div class="demo rv">
+    <div class="win">
+      <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="url">lms.iscar.com/courses</div>
+        <div class="lang" id="lang" role="group" aria-label="בחירת שפה בהדגמה"><button aria-pressed="true" data-l="en">EN</button><button aria-pressed="false" data-l="he">עב</button><button aria-pressed="false" data-l="de">DE</button><button aria-pressed="false" data-l="es">ES</button><button aria-pressed="false" data-l="ja">日本</button><button aria-pressed="false" data-l="ar">عر</button></div></div>
+      <div class="app" id="app" dir="ltr">
+        <!-- s1 catalog -->
+        <div class="scr on" id="s1">
+          <div class="ahead"><h4 data-i="courses">Courses</h4><div class="srch" data-i="search">Search courses</div></div>
+          <div class="fl"><button class="pill on" data-i="all">All</button><button class="pill" data-i="beginner">Beginner</button><button class="pill" data-i="advanced">Advanced</button><button class="pill">&lt; 2h</button><button class="pill">Turning</button><button class="pill">Milling</button></div>
+          <div class="cg" id="cg"></div>
+        </div>
+        <!-- s2 course -->
+        <div class="scr" id="s2">
+          <div class="cp">
+            <div><span class="tag cy" data-i="beginner">Beginner</span><h4>Parting</h4><p class="muted">Complete Guide to Parting Operations and Tools</p>
+              <div class="meta"><span>1.5h</span><span>7 <i style="font-style:normal" data-i="lessons">lessons</i></span><span data-i="quizm">Quiz</span><span data-i="certm">Certificate</span></div>
+              <ul class="obj"><li>Set up tools correctly: center height and overhang</li><li>Control chips and use coolant effectively</li><li>Troubleshoot common parting problems</li></ul>
+              <button class="btn y" data-i="enroll">Enroll for free</button></div>
+            <div><div class="syl" id="syl"></div></div>
+          </div>
+        </div>
+        <!-- s3 player -->
+        <div class="scr" id="s3">
+          <div class="lp"><div class="syl" id="syl2"></div>
+            <div><h4 style="font-size:20px;font-weight:800;margin-bottom:10px" id="lt">Parting Basics</h4>
+              <div class="vid"><div class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></div><div class="cap" id="cap">Parting separates the finished part from the raw material.</div><div class="bar2"><i></i></div></div>
+              <div class="lpbar"><button class="btn sm" data-i="complete">Mark complete</button><button class="btn sm" style="background:#fff;color:var(--ink);border:1px solid var(--line)">PDF ↓</button><span class="muted" style="font-size:12.5px;margin-inline-start:auto">1 / 7</span></div></div></div>
+        </div>
+        <!-- s4 quiz -->
+        <div class="scr" id="s4"><div class="q">
+          <span class="tag cy"><span data-i="quizm">Quiz</span> · 3 / 8</span>
+          <h4>Where should a parting-off tool be positioned relative to the workpiece center line?</h4>
+          <button class="opt" data-r="0">Above the center line</button>
+          <button class="opt" data-r="1">Exactly on center height</button>
+          <button class="opt" data-r="0">Below the center line</button>
+          <button class="opt" data-r="0">The position does not matter</button>
+          <div class="expl" id="expl"><b>✓</b> On-center height gives stable cutting and prevents a leftover pip on the parted workpiece. Review: <u>Key Rules for Successful Parting</u>.</div>
+          <p class="disc">שאלה להמחשה בלבד.</p>
+        </div></div>
+        <!-- s5 certificate -->
+        <div class="scr" id="s5"><div class="cert"><div class="in2">
+          <h5>CERTIFICATE OF COMPLETION</h5>
+          <div class="muted" style="font-size:12px;margin-top:10px">This certifies that</div>
+          <div class="nm">Sample Learner</div>
+          <div class="muted" style="font-size:12px">has successfully completed</div>
+          <div class="cn">Parting · Beginner · 1.5h</div>
+          <div class="ft"><div>No. <b style="color:var(--ink)">ISC-2027-004217</b><br>Issued 14 Mar 2027<br>Verify: lms.iscar.com/verify</div>
+            <svg class="qr" viewBox="0 0 54 54" aria-label="QR לאימות"><rect width="54" height="54" fill="#fff"/><g fill="#0A0F2C"><rect x="2" y="2" width="16" height="16"/><rect x="36" y="2" width="16" height="16"/><rect x="2" y="36" width="16" height="16"/><rect x="5" y="5" width="10" height="10" fill="#fff"/><rect x="39" y="5" width="10" height="10" fill="#fff"/><rect x="5" y="39" width="10" height="10" fill="#fff"/><rect x="8" y="8" width="4" height="4"/><rect x="42" y="8" width="4" height="4"/><rect x="8" y="42" width="4" height="4"/><rect x="24" y="4" width="4" height="4"/><rect x="22" y="14" width="4" height="8"/><rect x="30" y="22" width="6" height="4"/><rect x="24" y="30" width="8" height="4"/><rect x="38" y="30" width="4" height="8"/><rect x="46" y="36" width="6" height="4"/><rect x="36" y="44" width="8" height="4"/><rect x="24" y="42" width="4" height="8"/><rect x="46" y="46" width="6" height="6"/></g></svg></div>
+        </div></div></div>
+      </div>
+    </div>
+    <aside class="side" id="side"></aside>
+  </div>
+  <p class="disc">הדגמה לצורך המחשה בלבד. העיצוב והזרימה ייגזרו ממערכת העיצוב ומהמערכת הקיימת של ISCAR, כפי שיוגדר באפיון.</p>
+</div></section>
+
+<!-- 7 ADMIN -->
+<section class="sec alt" id="admin"><div class="wrap">
+  <div class="head rv"><div class="kick">הצד של הצוות · הדגמה אינטראקטיבית</div><h2>הבאקאנד מנוהל בדאשבורד של Wix: כאן השינוי הגדול</h2>
+  <p>צוות התוכן יוצר קורסים, שיעורים ושאלות, מעלה סרטונים ומנהל גרסאות שפה, בלי מפתח. אפשר ללחוץ ולנסות.</p></div>
+  <div class="win rv">
+    <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">manage.wix.com / ISCAR Academy / Course Management</div><span class="tag cy" id="envtag">Staging</span></div>
+    <div class="adm">
+      <aside id="anav"><b>ISCAR Academy</b><button class="on" data-p="p1">Courses</button><button data-p="p2">Lesson editor</button><button data-p="p3">Question pool</button><button data-p="p4">Emails</button></aside>
+      <main>
+        <!-- p1 -->
+        <div class="ap on" id="p1">
+          <div class="top"><h4>Courses · Language coverage</h4><button class="btn sm" id="newc">+ New course</button></div>
+          <table class="t" id="cov"></table>
+          <div class="leg"><span><i class="dot p"></i>פורסם</span><span><i class="dot d"></i>טיוטה / בתרגום</span><span><i class="dot m"></i>חסר</span><span class="tip">לחצו על תא כדי לשנות סטטוס</span><span id="covs" style="margin-inline-start:auto;font-weight:700;color:var(--ink)"></span></div>
+        </div>
+        <!-- p2 -->
+        <div class="ap" id="p2">
+          <div class="top"><h4>Parting · Lesson 1</h4><div class="lang" id="elang"><button aria-pressed="true" data-l="en">EN</button><button aria-pressed="false" data-l="he">HE</button><button aria-pressed="false" data-l="de">DE</button></div></div>
+          <div class="ed2">
+            <div class="form">
+              <label>LESSON TITLE</label><input id="etitle" type="text">
+              <label>SUMMARY</label><textarea id="esum" rows="3"></textarea>
+              <label>VIDEO</label><div class="up" id="eup"><button class="btn sm" id="upbtn">Upload video</button><span id="upst" class="muted">No file</span></div>
+              <label>ORDER · PREREQUISITE</label><div class="row2"><input value="1" aria-label="order"><select aria-label="prerequisite"><option>None</option><option>Turning Basics</option></select></div>
+              <div class="pub"><button class="btn sm" id="pubs">Publish to Staging</button><button class="btn sm y" id="pubp" disabled>Promote to Production</button><span id="pubst" class="muted"></span></div>
+            </div>
+            <div class="prev"><div class="pl">LIVE PREVIEW</div><div class="pc" id="epv" dir="ltr"><div class="vid" style="margin-bottom:10px"><div class="play"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></div></div><h5 id="pvt"></h5><p id="pvs"></p></div></div>
+          </div>
+        </div>
+        <!-- p3 -->
+        <div class="ap" id="p3">
+          <div class="top"><h4>Question pool · Parting</h4><div class="pm">Pass mark <b id="pmv">80%</b><input type="range" id="pm" min="50" max="100" step="5" value="80" aria-label="pass mark"></div></div>
+          <div id="qlist"></div>
+          <div class="qadd"><input id="qt" placeholder="New question…"><input id="qa" placeholder="Correct answer"><input id="qe" placeholder="Explanation shown to learner"><button class="btn sm" id="qbtn">+ Add to pool</button></div>
+        </div>
+        <!-- p4 -->
+        <div class="ap" id="p4">
+          <div class="top"><h4>Automated emails</h4><div class="lang" id="mlang"><button aria-pressed="true" data-l="en">EN</button><button aria-pressed="false" data-l="he">HE</button><button aria-pressed="false" data-l="de">DE</button></div></div>
+          <div class="fl" id="mtype"><button class="pill on" data-m="welcome">Welcome</button><button class="pill" data-m="enroll">Enrollment</button><button class="pill" data-m="remind">Continue reminder</button><button class="pill" data-m="cert">Completion + certificate</button></div>
+          <div class="mail" id="mail" dir="ltr"><div class="mh"><b id="msub"></b><span class="muted">From: ISCAR Academy</span></div><p id="mbody"></p><button class="btn sm y" id="mcta"></button></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="grid4 rv" style="margin-top:18px">
+    <div class="card pad"><h3 style="font-size:16px;margin-bottom:6px"><i></i>קורסים ושיעורים</h3><p class="muted" style="font-size:14px">יצירה ועריכה, סדר שיעורים, העלאת סרטונים וקבצי <span class="en">PDF</span>, ודרישות קדם.</p></div>
+    <div class="card pad"><h3 style="font-size:16px;margin-bottom:6px"><i></i>בנק שאלות</h3><p class="muted" style="font-size:14px">שאלות עם הסברים, ציון עובר והיסטוריית ניסיונות.</p></div>
+    <div class="card pad"><h3 style="font-size:16px;margin-bottom:6px"><i></i>גרסאות שפה</h3><p class="muted" style="font-size:14px">הכותבים הטכניים של ISCAR טוענים גרסה לכל שפה, בלי מפתח.</p></div>
+    <div class="card pad"><h3 style="font-size:16px;margin-bottom:6px"><i class="y"></i>בטוח לפרסום</h3><p class="muted" style="font-size:14px">סביבת <span class="en">Staging</span> לבדיקה ו-<span class="en">Production</span> לחיים, באותו חשבון.</p></div>
+  </div>
+  <p class="disc">הדגמה להמחשת הרעיון. מסכי הניהול הסופיים ייקבעו באפיון.</p>
+</div></section>
+
+<!-- 8 ARCH -->
+<section class="sec alt" id="arch"><div class="wrap">
+  <div class="head rv"><div class="kick">ארכיטקטורה</div><h2>Wix Headless: חופש בחזית, יציבות בליבה</h2>
+  <p>ה-<span class="en">Front-end</span> נבנה בחופשיות לפי מערכת העיצוב של ISCAR, והליבה (נתונים, משתמשים, מיילים, ניהול) יושבת על <span class="en">Wix Enterprise</span> שכבר קיים.</p></div>
+  <div class="card arch rv">
+  <svg viewBox="0 0 1100 520" role="img" aria-label="תרשים ארכיטקטורה: לומדים, חזית Headless, ליבת Wix Enterprise, מערכת הזהות של ISCAR, מדיה והפניות מהאתר הישן" font-family="Heebo,Arial">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B79AE"/></marker></defs>
+    <!-- users (right) -->
+    <g transform="translate(900 40)"><rect width="180" height="390" rx="14" fill="#F6F9FC" stroke="#DFE6F0"/>
+      <text x="90" y="30" text-anchor="middle" font-weight="800" font-size="15" fill="#0A0F2C">משתמשים</text>
+      <g font-size="13.5" text-anchor="middle" fill="#0A0F2C">
+        <rect x="14" y="52" width="152" height="56" rx="9" fill="#fff" stroke="#DFE6F0"/><text x="90" y="86">מפעילי CNC</text>
+        <rect x="14" y="120" width="152" height="56" rx="9" fill="#fff" stroke="#DFE6F0"/><text x="90" y="154">מהנדסי ייצור</text>
+        <rect x="14" y="188" width="152" height="56" rx="9" fill="#fff" stroke="#DFE6F0"/><text x="90" y="222">מפיצים</text>
+        <rect x="14" y="290" width="152" height="74" rx="9" fill="#FFF6D6" stroke="#F3DD8A"/><text x="90" y="322">צוות תוכן</text><text x="90" y="342" font-size="12" fill="#7A5B00">מנהל בדאשבורד</text></g></g>
+    <!-- front -->
+    <g transform="translate(560 90)"><rect width="270" height="290" rx="14" fill="#fff" stroke="#22A7E0" stroke-width="2"/>
+      <text x="135" y="34" text-anchor="middle" font-weight="800" font-size="16" fill="#0B79AE">ISCAR Academy</text>
+      <text x="135" y="54" text-anchor="middle" font-size="12" fill="#4A5372" direction="ltr">lms.iscar.com · Headless front-end</text>
+      <g font-size="13.5" fill="#0A0F2C" text-anchor="middle">
+        <rect x="20" y="76" width="230" height="40" rx="8" fill="#EAF5FC"/><text x="135" y="101">קטלוג · עמוד קורס · נגן שיעור</text>
+        <rect x="20" y="126" width="230" height="40" rx="8" fill="#EAF5FC"/><text x="135" y="151">חידונים · תעודות · פרופיל לומד</text>
+        <rect x="20" y="176" width="230" height="40" rx="8" fill="#EAF5FC"/><text x="135" y="201">20 שפות · RTL · hreflang</text>
+        <rect x="20" y="226" width="230" height="40" rx="8" fill="#EAF5FC"/><text x="135" y="251">ביצועים · SEO · נגישות WCAG AA</text></g></g>
+    <!-- wix core (left) -->
+    <g transform="translate(180 40)"><rect width="300" height="390" rx="14" fill="#0A0F2C"/>
+      <text x="150" y="34" text-anchor="middle" font-weight="800" font-size="16" fill="#fff">Wix Enterprise (קיים)</text>
+      <text x="150" y="54" text-anchor="middle" font-size="12" fill="#9fb0e0">Staging + Production</text>
+      <g font-size="13.5" fill="#fff" text-anchor="middle">
+        <rect x="20" y="76" width="260" height="62" rx="9" fill="#17306b"/><text x="150" y="102" font-weight="700">Wix CMS</text><text x="150" y="122" font-size="12" fill="#B8C3E6">קורסים · שיעורים · שאלות · התקדמות</text>
+        <rect x="20" y="150" width="260" height="52" rx="9" fill="#17306b"/><text x="150" y="173" font-weight="700">משתמשים והרשמות</text><text x="150" y="191" font-size="12" fill="#B8C3E6">יצירה אוטומטית בכניסה ראשונה</text>
+        <rect x="20" y="214" width="260" height="52" rx="9" fill="#17306b"/><text x="150" y="237" font-weight="700">מיילים אוטומטיים</text><text x="150" y="255" font-size="12" fill="#B8C3E6">ברוכים הבאים · תזכורת · תעודה</text>
+        <rect x="20" y="278" width="260" height="52" rx="9" fill="#17306b"/><text x="150" y="301" font-weight="700">דאשבורד ניהול</text><text x="150" y="319" font-size="12" fill="#B8C3E6">קורסים · שפות · שאלות</text>
+        <rect x="20" y="342" width="260" height="34" rx="9" fill="#FFC400"/><text x="150" y="364" fill="#2b2100" font-weight="800">ללא עלות רישיון נוספת</text></g></g>
+    <!-- external -->
+    <g font-size="13" text-anchor="middle" fill="#0A0F2C">
+      <g transform="translate(560 6)"><rect width="270" height="56" rx="10" fill="#fff" stroke="#B9C4D8" stroke-dasharray="5 4"/><text x="135" y="25" font-weight="700">מערכת הזהות של ISCAR</text><text x="135" y="44" font-size="12" fill="#4A5372">OIDC / OAuth 2.0 / SAML (נקבע באפיון)</text></g>
+      <g transform="translate(560 404)"><rect width="270" height="52" rx="10" fill="#fff" stroke="#22A7E0" stroke-width="1.5"/><text x="135" y="23" font-weight="700">Wix Media · סרטונים</text><text x="135" y="41" font-size="12" fill="#4A5372">העלאה וניהול מהדאשבורד</text></g>
+      <g transform="translate(190 500)"><text x="470" y="14" font-size="12" fill="#4A5372">iscar.com/lms הישן → הפניות 301 לכתובות החדשות</text></g>
+    </g>
+    <!-- arrows -->
+    <g stroke="#0B79AE" stroke-width="2" fill="none" marker-end="url(#ar)">
+      <path d="M898 235 L834 235"/><path d="M556 235 L484 235" /><path d="M695 62 L695 86"/><path d="M695 384 L695 402"/></g>
+    <g stroke="#0B79AE" stroke-width="2" fill="none" marker-start="url(#ar)"><path d="M556 255 L484 255"/><path d="M898 255 L834 255"/></g>
+    <path d="M990 432 L990 486 L330 486 L330 434" stroke="#B88F00" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="660" y="478" text-anchor="middle" font-size="12" fill="#7A5B00">ניהול תוכן, קורסים ושפות בדאשבורד</text>
+  </svg></div>
+  <div class="rv" style="margin-top:22px">
+  <table class="cmp"><thead><tr><th>קריטריון (הערכה מקצועית)</th><th>LMS מדף (SaaS)</th><th>המערכת הנוכחית (WordPress)</th><th class="us">Wix Headless על ה-Enterprise של ISCAR</th></tr></thead>
+    <tbody><tr><td><b>שליטה בעיצוב ובמותג</b></td><td><span class="r">●●○</span><small>תבניות מוגבלות</small></td><td><span class="r">●●●</span><small>שליטה מלאה, באחריות הצוות</small></td><td class="us"><span class="r">●●●</span><small>מימוש מלא של מערכת העיצוב</small></td></tr><tr><td><b>אבטחה ותחזוקה</b></td><td><span class="r">●●●</span><small>באחריות הספק</small></td><td><span class="r">●○○</span><small>עדכונים, תוספים ואחסון באחריות הצוות</small></td><td class="us"><span class="r">●●●</span><small>מנוהל על ידי Wix</small></td></tr><tr><td><b>ניהול תוכן ללא מפתח</b></td><td><span class="r">●●●</span><small>מובנה</small></td><td><span class="r">●●○</span><small>תלוי במבנה ובתוספים</small></td><td class="us"><span class="r">●●●</span><small>דפי דאשבורד ייעודיים</small></td></tr><tr><td><b>20 שפות, RTL ו-hreflang</b></td><td><span class="r">●●○</span><small>לרוב דורש תוספים או סיוע ספק</small></td><td><span class="r">●○○</span><small>דורש תוספים ופיתוח</small></td><td class="us"><span class="r">●●●</span><small>מובנה במודל הנתונים</small></td></tr><tr><td><b>כניסה עם זהות ארגונית</b></td><td><span class="r">●●○</span><small>לרוב בחבילות מתקדמות</small></td><td><span class="r">●●○</span><small>אפשרי בפיתוח ובתחזוקה</small></td><td class="us"><span class="r">●●●</span><small>OIDC / OAuth / SAML</small></td></tr><tr><td><b>יכולות חדשות (AI, QR, קטלוג)</b></td><td><span class="r">●○○</span><small>תלוי בפיתוח הספק</small></td><td><span class="r">●●○</span><small>אפשרי, בפיתוח ותחזוקה</small></td><td class="us"><span class="r">●●●</span><small>API פתוח וקוד מותאם בחזית</small></td></tr></tbody></table></div>
+</div></section>
+
+<!-- 9 IDEAS -->
+<section class="sec" id="ideas"><div class="wrap">
+  <div class="head rv"><div class="kick">יכולות חדשות</div><h2>מה שהמעבר פותח: שמונה יכולות שקשה לבנות על התשתית הנוכחית</h2>
+  <p>ההצעה הנוכחית משחזרת את הקיים על Wix. אלה היכולות שנשענות על התשתית החדשה, ואפשר לתעדף אותן כבר באפיון.</p></div>
+  <div class="ideas rv">
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><circle cx="19" cy="12" r="6"/><path d="M6 33c0-7 6-11 13-11s13 4 13 11"/></svg><span class="tag new">קל ליישום</span></div><h3>מסלולי למידה לפי תפקיד</h3><p>דף נחיתה ומסלול ייעודי למפעיל, למהנדס ולמפיץ, עם המלצה לקורס הבא.</p><div class="imp"><b>ערך:</b> כל לומד מגיע ישר למה שרלוונטי לו.<br><b style="color:var(--cyan-ink)">על Wix:</b> הרשאות ותפקידים מובנים בניהול המשתמשים.</div></div>
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="6" width="10" height="10" rx="1"/><rect x="22" y="6" width="10" height="10" rx="1"/><rect x="6" y="22" width="10" height="10" rx="1"/><path d="M22 22h4v4h-4zM28 28h4v4h-4zM22 30h2"/></svg><span class="tag new">מבדל</span></div><h3>QR על אריזות וקטלוג</h3><p>סריקת הכלי מובילה לשיעור או למדריך הרלוונטי, בשפת המשתמש.</p><div class="imp"><b>ערך:</b> ידע בנקודת השימוש, בשטח.<br><b style="color:var(--cyan-ink)">על Wix:</b> דפים דינמיים מה-<span class="en">CMS</span> עם כתובת יציבה לכל שיעור.</div></div>
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><path d="M19 4 L33 19 L19 34 L5 19Z"/><circle cx="19" cy="19" r="4"/></svg><span class="tag new">אסטרטגי</span></div><h3>מהשיעור לקטלוג ולמפיץ</h3><p>בשיעורי המוצרים כל כלי מקשר לעמוד המוצר, ל"בקשת הצעה" ולמפיץ המקומי.</p><div class="imp"><b>ערך:</b> לימוד שמוביל לפעולה מסחרית.<br><b style="color:var(--cyan-ink)">על Wix:</b> טפסים, אנשי קשר ואוטומציות מובנים ללכידת פניות.</div></div>
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><path d="M6 8h26v18H18l-7 6v-6H6z"/><path d="M12 15h14M12 20h9"/></svg><span class="tag new">מבדל</span></div><h3>עוזר AI על תוכן מאושר</h3><p>שואלים בשפה חופשית ומקבלים תשובה עם הפניה לשיעור, מבוסס אך ורק על תכני ISCAR.</p><div class="imp"><b>ערך:</b> תמיכה טכנית זמינה 24/7.<br><b style="color:var(--cyan-ink)">על Wix:</b> <span class="en">API</span> פתוח לחיבור שירותי <span class="en">AI</span> בחזית.</div></div>
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="5" width="24" height="28" rx="3"/><path d="M12 11h14M12 18h4M20 18h4M12 24h4M20 24h4"/></svg><span class="tag new">מבדל</span></div><h3>מחשבונים ואבחון תקלות</h3><p>מחשבוני מהירות והזנה, ו"אבחון תקלה" שמוביל מהסימפטום לפתרון ולשיעור.</p><div class="imp"><b>ערך:</b> כלי עבודה יומיומי, לא רק קורס.<br><b style="color:var(--cyan-ink)">על Wix:</b> קוד מותאם בחזית ה-<span class="en">Headless</span>, ללא תוסף ייעודי.</div></div>
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><path d="M6 32V6M6 32h26"/><path d="M11 26l7-8 5 4 9-12"/></svg><span class="tag new">אסטרטגי</span></div><h3>דוחות ואנליטיקה להנהלה</h3><p>השלמה לפי מדינה ומפיץ, נשירה בשיעורים ושאלות קשות.</p><div class="imp"><b>ערך:</b> מדידת החזר ההשקעה בלמידה.<br><b style="color:var(--cyan-ink)">על Wix:</b> כל נתוני הלמידה ב-<span class="en">CMS</span> אחד, ניתנים לייצוא ולחיבור.</div></div>
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><circle cx="11" cy="13" r="4"/><circle cx="27" cy="13" r="4"/><path d="M4 30c0-5 3-8 7-8s7 3 7 8M20 30c0-5 3-8 7-8s7 3 7 8"/></svg><span class="tag new">אסטרטגי</span></div><h3>קבוצות מפיצים</h3><p>מנהל מפיץ רואה את התקדמות הצוות, מקצה קורסים ומקבל תמונת הסמכה.</p><div class="imp"><b>ערך:</b> הכשרת רשת המכירות בקנה מידה.<br><b style="color:var(--cyan-ink)">על Wix:</b> משתמשים, תפקידים והרשאות מובנים.</div></div>
+    <div class="card idea"><div class="top"><svg viewBox="0 0 38 38" fill="none" stroke="#0B79AE" stroke-width="2.2" stroke-linejoin="round"><circle cx="19" cy="15" r="9"/><path d="M14 23l-3 11 8-4 8 4-3-11"/></svg><span class="tag new">קל ליישום</span></div><h3>רמות הסמכה ושיתוף</h3><p>Foundation · Professional · Expert, ושיתוף התעודה לפרופיל <span class="en">LinkedIn</span>.</p><div class="imp"><b>ערך:</b> תעודה שלומדים רוצים להציג, ומותג שמופיע איתה.<br><b style="color:var(--cyan-ink)">על Wix:</b> אוטומציות ומיילים בכל שפה.</div></div>
+  </div>
+  <div class="note rv"><b>שימו לב:</b> היכולות האלה מוצעות להמשך, מחוץ להיקף ההצעה הנוכחית. נתעדף אותן יחד בסדנת האפיון.</div>
+</div></section>
+
+<!-- 10 PROCESS -->
+<section class="sec alt" id="process"><div class="wrap">
+  <div class="head rv"><div class="kick">התהליך</div><h2>ארבעה שלבים, תוצר מוגדר בכל אחד</h2>
+  <p>שלב ההגירה רץ במקביל לבנייה כדי לעמוד ב-9 שבועות. כל שלב נסגר ב"הגדרת סיום" מוסכמת.</p></div>
+  <div class="phases rv">
+    <div class="card ph"><div class="wk">WEEKS 1–4</div><h3>1 · אפיון ותשתית</h3><ul><li>פגישת פתיחה וסדנת אפיון, מיפוי תהליכים וניתוח המערכת הקיימת</li><li>Wix Headless עם סביבות <span class="en">Staging</span> ו-<span class="en">Production</span></li><li>מודל נתונים ב-<span class="en">CMS</span></li><li>כניסה עם זהות ISCAR, ותשתית ל-20 שפות</li></ul><div class="dod"><b>הגדרת סיום:</b> אפיון מאושר, וסביבות, כניסה ושפות עובדים ב-<span class="en">Staging</span>.</div></div>
+    <div class="card ph"><div class="wk">WEEKS 3–7</div><h3>2 · בנייה</h3><ul><li>קטלוג, עמוד קורס ומסלולי למידה</li><li>נגן שיעור, התקדמות, חידונים ותעודות</li><li>פרופיל לומד וספריית מסמכים</li><li>דאשבורד ניהול ומיילים אוטומטיים</li></ul><div class="dod"><b>הגדרת סיום:</b> עבר בדיקת <span class="en">QA</span> פונקציונלית לפי נהלי Wix.</div></div>
+    <div class="card ph"><div class="wk">WEEKS 5–7 · במקביל</div><h3>3 · הגירת תוכן</h3><ul><li>סקריפטי ייצוא וייבוא ומיפוי נתונים</li><li>8 קורסים, כולל שיעורים, מדיה ושאלות</li><li>הפניות 301 מהכתובות הישנות</li></ul><div class="dod"><b>הגדרת סיום:</b> התוכן הקיים זמין ב-<span class="en">Staging</span> ומחובר להפניות.</div></div>
+    <div class="card ph"><div class="wk">WEEKS 7–9</div><h3>4 · בדיקות, השקה והדרכה</h3><ul><li>ביצועים (<span class="en">Core Web Vitals</span>) ו-<span class="en">SEO</span></li><li>נגישות <span class="en">WCAG 2.1 AA</span>, מחזור תיקונים לאחר ביקורת</li><li>בדיקות פונקציונליות, רב-לשוניות ומובייל, ו-<span class="en">UAT</span></li><li>עלייה ל-<span class="en">lms.iscar.com</span> והדרכת הצוות</li></ul><div class="dod"><b>הגדרת סיום:</b> השקה עם <span class="en">SSL</span>, מסירה ותחילת אחריות של 30 יום.</div></div>
+  </div>
+</div></section>
+
+<!-- 11 TIMELINE -->
+<section class="sec" id="timeline"><div class="wrap">
+  <div class="head rv"><div class="kick">לוח זמנים</div><h2>9 שבועות מההתנעה ועד עלייה לאוויר</h2>
+  <p>המסלול תלוי בשיתוף פעולה בנקודות קבועות: חומרים בשבוע 1, פרטי כניסה בשבוע 2 ותרגומים מהשבוע ה-4.</p></div>
+  <div class="card gantt rv"><div class="g" id="gantt"></div>
+    <div class="gl"><span><i style="background:#22A7E0"></i>עבודת הצוות</span><span><i style="background:#FFC400"></i>אחריות ISCAR</span><span><i style="background:#FFC400;transform:rotate(45deg);width:10px"></i>אבן דרך לתשלום</span></div></div>
+  <div class="dep rv">
+    <div class="card"><b>WEEK 1</b>מערכת העיצוב + ייצוא מהמערכת הקיימת (תוכן, מדיה, שאלות)</div>
+    <div class="card"><b>WEEK 2</b>פרטי כניסה למערכת הזהות ומשתמשי בדיקה לכל סוג משתמש</div>
+    <div class="card"><b>FROM WEEK 4</b>תרגומים לשפות ההשקה, וטעינתם בדאשבורד על ידי הכותבים הטכניים</div>
+    <div class="card"><b>WEEKS 8–9</b>בדיקות <span class="en">UAT</span> וביקורת נגישות חיצונית, עם משוב תוך 3 ימי עסקים</div>
+  </div>
+</div></section>
+
+<!-- 12 MILESTONES -->
+<section class="sec alt" id="price"><div class="wrap">
+  <div class="head rv"><div class="kick">אבני דרך</div><h2>חמש אבני דרך, תוצר מוגדר בכל אחת</h2>
+  <p>כל אבן דרך נסגרת בקריטריון קבלה ברור, כך שההתקדמות שקופה וניתנת למדידה לאורך 9 השבועות.</p></div>
+  <div class="stack rv" id="stack" role="group" aria-label="אבני הדרך לאורך הפרויקט"></div>
+  <div class="rv"><table class="pt"><thead><tr><th>אבן דרך</th><th>תוצרים וקריטריון קבלה</th><th>מועד</th></tr></thead><tbody id="ptb"></tbody></table></div>
+  <div class="terms rv">
+    <div class="card"><h4>כלול בהיקף</h4><ul><li>אפיון, תשתית, כניסה ו-20 שפות, בנייה מלאה והגירת 8 קורסים</li><li>העלאת הסרטונים ל-<span class="en">Wix</span> כחלק מהגירת התוכן</li><li>ביצועים, <span class="en">SEO</span> ונגישות <span class="en">WCAG 2.1 AA</span>, <span class="en">QA</span> ותמיכה ב-<span class="en">UAT</span></li><li>השקה, הדרכה, תיעוד ו-30 יום אחריות</li></ul></div>
+    <div class="card"><h4>מחוץ להיקף</h4><ul><li>תוכן לימודי חדש, תרגום מקצועי ועבודת <span class="en">UX/UI</span> נפרדת</li><li>ביקורת נגישות חיצונית</li><li>דוחות ואנליטיקה, ואינטגרציות שלא צוינו בהצעה</li><li>היכולות החדשות שהוצגו, לתעדוף באפיון</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 13 NEEDS + NEXT -->
+<section class="sec dark" id="next"><div class="wrap">
+  <div class="head rv"><div class="kick">הצעדים הבאים</div><h2>ארבעה צעדים מהחלטה ועד לומדים ראשונים</h2>
+  <p>נקודות שנסגור יחד בשלב האפיון: חיבור מערכת הזהות (<span class="en">OIDC / OAuth 2.0 / SAML</span>) והשדות שמועברים, ואם נדרש מעקב אחוזי צפייה, שפות ההשקה ומועדי התרגום, ובחירת ביקורת הנגישות.</p></div>
+  <div class="steps rv">
+    <div class="step"><div class="n">1</div><h3>אישור כיוון</h3><p>אישור התפיסה, ההיקף והתעדוף של יכולות ההמשך</p></div>
+    <div class="step"><div class="n">2</div><h3>חתימה על ההזמנה</h3><p>סגירת הצעת המחיר וקביעת מועד התנעה</p></div>
+    <div class="step"><div class="n">3</div><h3>Kickoff וסדנת אפיון</h3><p>כל מקבלי ההחלטות בחדר; סגירת הנקודות הפתוחות</p></div>
+    <div class="step"><div class="n">4</div><h3>9 שבועות להשקה</h3><p>בנייה, הגירה, בדיקות והדרכה: ISCAR Academy באוויר</p></div>
+  </div>
+  <div class="deadline rv"><span>ההצעה בתוקף עד</span><b class="en">17 December 2026</b></div>
+  
+</div></section>
+
+<script>
+document.documentElement.classList.add('js');
+/* ---------- nav / paging ---------- */
+const secs=[...document.querySelectorAll('section.sec')];
+const links=[...document.querySelectorAll('#nav a')];
+const pg=document.getElementById('pg');
+let cur=0;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=secs.indexOf(e.target);
+  const id=e.target.id==='insights'?'market':e.target.id==='next'?'next':e.target.id;
+  links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const n=a.parentNode,nr=n.getBoundingClientRect(),ar=a.getBoundingClientRect();n.scrollLeft+=(ar.left+ar.width/2)-(nr.left+nr.width/2)}});
+  pg.textContent=(cur+1)+' / '+secs.length;}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('button,input,textarea')&&(e.key===' '||e.key==='Enter'))return;
+  const nx=['ArrowLeft','PageDown'].includes(e.key)||(e.key===' '&&!e.shiftKey);
+  const pv=['ArrowRight','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey);
+  if(nx||pv){e.preventDefault();const i=Math.max(0,Math.min(secs.length-1,cur+(nx?1:-1)));secs[i].scrollIntoView({behavior:'smooth'})}
+});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(n=>ro.observe(n));
+
+/* ---------- demo ---------- */
+const I18={
+ en:{advanced:'Advanced',courses:'Courses',search:'Search courses',all:'All',beginner:'Beginner',lessons:'lessons',quizm:'Quiz',certm:'Certificate',enroll:'Enroll for free',complete:'Mark complete',lt:'Parting Basics',cap:'Parting separates the finished part from the raw material.',new:'New',done:'Completed',prog:'In progress',syl:['Parting Basics','Key Rules for Successful Parting','Coolant and Chips','Parting Calculations','Parting Troubleshooting','Parting Chipbreakers',"ISCAR's Parting Products"]},
+ he:{advanced:'מתקדמים',courses:'קורסים',search:'חיפוש קורסים',all:'הכול',beginner:'מתחילים',lessons:'שיעורים',quizm:'חידון',certm:'תעודה',enroll:'הרשמה בחינם',complete:'סמנו כהושלם',lt:'יסודות ה-Parting',cap:'ה-Parting מפריד את החלק המוגמר מחומר הגלם.',new:'חדש',done:'הושלם',prog:'בתהליך',syl:['יסודות ה-Parting','כללי יסוד לחיתוך מוצלח','נוזל קירור ושבבים','חישובי Parting','איתור תקלות','שוברי שבבים','מוצרי Parting של ISCAR']},
+ de:{advanced:'Fortgeschritten',courses:'Kurse',search:'Kurse suchen',all:'Alle',beginner:'Einsteiger',lessons:'Lektionen',quizm:'Quiz',certm:'Zertifikat',enroll:'Kostenlos anmelden',complete:'Als abgeschlossen markieren',lt:'Grundlagen des Abstechens',cap:'Beim Abstechen wird das fertige Teil vom Rohmaterial getrennt.',new:'Neu',done:'Abgeschlossen',prog:'In Bearbeitung',syl:['Grundlagen des Abstechens','Wichtige Regeln','Kühlmittel und Späne','Berechnungen','Fehlersuche','Spanbrecher','ISCAR Abstechprodukte']},
+ es:{advanced:'Avanzado',courses:'Cursos',search:'Buscar cursos',all:'Todos',beginner:'Principiante',lessons:'lecciones',quizm:'Cuestionario',certm:'Certificado',enroll:'Inscribirse gratis',complete:'Marcar como completada',lt:'Fundamentos del tronzado',cap:'El tronzado separa la pieza terminada del material en bruto.',new:'Nuevo',done:'Completado',prog:'En curso',syl:['Fundamentos del tronzado','Reglas clave','Refrigerante y virutas','Cálculos','Solución de problemas','Rompevirutas','Productos de tronzado ISCAR']},
+ ja:{advanced:'上級',courses:'コース',search:'コースを検索',all:'すべて',beginner:'初級',lessons:'レッスン',quizm:'クイズ',certm:'修了証',enroll:'無料で登録',complete:'完了にする',lt:'突っ切り加工の基本',cap:'突っ切り加工は、完成品を素材から切り離します。',new:'新着',done:'修了',prog:'学習中',syl:['突っ切り加工の基本','成功のための基本ルール','クーラントと切りくず','突っ切りの計算','トラブルシューティング','チップブレーカ','ISCAR 突っ切り製品']},
+ ar:{advanced:'متقدم',courses:'الدورات',search:'ابحث عن دورة',all:'الكل',beginner:'مبتدئ',lessons:'دروس',quizm:'اختبار',certm:'شهادة',enroll:'سجّل مجانًا',complete:'تحديد كمكتمل',lt:'أساسيات القطع (Parting)',cap:'تفصل عملية القطع الجزء النهائي عن المادة الخام.',new:'جديد',done:'مكتمل',prog:'قيد التقدم',syl:['أساسيات القطع','قواعد أساسية','سائل التبريد والرقائق','الحسابات','استكشاف الأخطاء','كاسرات الرقائق','منتجات ISCAR للقطع']}};
+const courses=[['Threading','Beginner','#1b4f9c','#22A7E0',0,'p'],['Groove Turn','Beginner','#6D5BD0','#22A7E0',100,'d'],['Hole Making','Beginner','#0B79AE','#3bc0c0',0,'p'],['Turning','Beginner','#17306b','#22A7E0',45,'p'],['Parting','Beginner','#0A0F2C','#1b6fb5',0,'p'],['Milling','Beginner','#1b4f9c','#6D5BD0',0,'p'],['Cutting Edge Materials','Beginner','#4a5a8a','#22A7E0',0,'p'],['PCD','Advanced','#7a5b00','#FFC400',0,'n']];
+let L='en';
+const $=s=>document.querySelector(s);
+function t(k){return I18[L][k]}
+function renderCards(){
+  $('#cg').innerHTML=courses.map(c=>{const st=c[5]==='d'?`<div class="st done">✓ ${t('done')}</div>`:c[4]?`<div class="pb"><i style="width:${c[4]}%"></i></div><div class="st">${t('prog')} · ${c[4]}%</div>`:c[5]==='n'?`<div class="st"><span class="tag new">${t('new')}</span></div>`:`<div class="st">1.5h</div>`;
+  return `<div class="cc" style="--c1:${c[2]};--c2:${c[3]}"><div class="im"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 6 L84 30 L50 54 L16 30Z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="50" cy="30" r="6" fill="#fff"/></svg></div><div class="tx"><div class="lv">${c[1]==='Beginner'?t('beginner'):t('advanced')}</div><b>${c[0]}</b>${st}</div></div>`}).join('')}
+function renderSyl(){const h=t('syl').map((s,i)=>`<div class="${i===0?'cur':''}"><em>${i+1}</em>${s}</div>`).join('')+`<div><em>✎</em>${t('quizm')}</div>`;
+  $('#syl').innerHTML=h;$('#syl2').innerHTML=h}
+function applyLang(){
+  const app=$('#app');app.dir=(L==='he'||L==='ar')?'rtl':'ltr';
+  document.querySelectorAll('#app [data-i]').forEach(n=>{const v=t(n.dataset.i);if(v)n.textContent=v});
+  $('#lt').textContent=t('lt');$('#cap').textContent=t('cap');renderCards();renderSyl();
+}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{
+  L=b.dataset.l;document.querySelectorAll('#lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));applyLang()}));
+const side={
+ s1:['קטלוג','<ul><li>קטגוריות, מסננים וחיפוש</li><li>תגיות רמה ומשך</li><li>סטטוס אישי לכל קורס</li></ul>','url','lms.iscar.com/courses'],
+ s2:['עמוד קורס','<ul><li>תיאור, יעדי למידה וסילבוס</li><li>הרשמה, דרישות קדם ומסלולי למידה</li><li>סטטוס והתקדמות</li></ul>','url','lms.iscar.com/courses/parting'],
+ s3:['נגן שיעור','<ul><li>וידאו מוטמע והורדת <span class="en">PDF</span></li><li>ניווט בקורס, סימון כהושלם</li><li>כתוביות ותוכן בשפת הלומד</li></ul>','url','lms.iscar.com/courses/parting/parting-basics'],
+ s4:['חידון','<ul><li>רב-ברירה עם הסברים</li><li>בנק שאלות וציון עובר</li><li>היסטוריית ניסיונות</li></ul>','url','lms.iscar.com/courses/parting/quiz'],
+ s5:['תעודה','<ul><li><span class="en">PDF</span> ממותג עם מספר ייחודי</li><li>עמוד אימות ציבורי</li><li>מייל סיום עם התעודה</li></ul>','url','lms.iscar.com/verify/ISC-2027-004217']};
+function showSide(id){const s=side[id];$('#side').innerHTML=`<div class="card"><h4>${s[0]}</h4>${s[1]}</div><div class="card"><h4>מה משתנה</h4><p>הרכיבים כלולים בהיקף ופועלים בהתאם לפונקציונליות הקיימת, כפי שתתועד באפיון המאושר.</p></div>`;$('#url').textContent=s[3]}
+document.querySelectorAll('#dtabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#dtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===b.dataset.s));showSide(b.dataset.s)}));
+document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+  document.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
+  const ok=o.dataset.r==='1';o.classList.add(ok?'right':'wrong');
+  if(!ok)document.querySelector('.opt[data-r="1"]').classList.add('right');
+  $('#expl').classList.add('on')}));
+document.querySelectorAll('#cg').forEach(()=>{});
+document.addEventListener('click',e=>{const p=e.target.closest('.fl .pill');if(p){p.parentNode.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===p))}});
+applyLang();showSide('s1');
+
+/* ---------- admin (interactive) ---------- */
+document.querySelectorAll('#anav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#anav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.ap').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))}));
+const langs=['EN','HE','DE','ES','FR','ZH','JA','AR'];
+const cov={'Threading':'ppppdmmm','Groove Turn':'ppppdmmm','Hole Making':'pppddmmm','Turning':'pppdddmm','Parting':'ppppppdd','Milling':'ppdddmmm','Cutting Edge Materials':'pdddmmmm','PCD':'ppdmmmmm'};
+const covRows=Object.entries(cov).map(([k,v])=>[k,[...v]]);
+const nextS={m:'d',d:'p',p:'m'},lab={p:'Published',d:'Draft',m:'Missing'};
+function renderCov(){let tot=0,pub=0;
+  $('#cov').innerHTML='<tr><th>Course</th>'+langs.map(l=>`<th>${l}</th>`).join('')+'</tr>'+covRows.map((r,ri)=>'<tr><td>'+r[0]+'</td>'+r[1].map((c,ci)=>{tot++;if(c==='p')pub++;return `<td><button data-r="${ri}" data-c="${ci}" aria-label="${r[0]} ${langs[ci]}: ${lab[c]}"><i class="dot ${c}"></i></button></td>`}).join('')+'</tr>').join('');
+  $('#covs').textContent=Math.round(pub/tot*100)+'% מגרסאות השפה פורסמו'}
+$('#cov').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=covRows[+b.dataset.r];r[1][+b.dataset.c]=nextS[r[1][+b.dataset.c]];renderCov()});
+$('#newc').addEventListener('click',()=>{covRows.push(['New course '+(covRows.length-7),[...'dmmmmmmm']]);renderCov()});
+renderCov();
+const les={en:{t:'Parting Basics',s:'Parting separates the finished part from the raw material. Learn the process and its role in machining.'},he:{t:'יסודות ה-Parting',s:'פעולת ה-Parting מפרידה את החלק המוגמר מחומר הגלם. נלמד את התהליך ואת מקומו בעיבוד שבבי.'},de:{t:'Grundlagen des Abstechens',s:'Beim Abstechen wird das fertige Teil vom Rohmaterial getrennt. Sie lernen den Prozess und seine Rolle in der Zerspanung.'}};
+let EL='en';
+function renderLesson(){const d=les[EL];if(document.activeElement!==$('#etitle'))$('#etitle').value=d.t;if(document.activeElement!==$('#esum'))$('#esum').value=d.s;
+  $('#pvt').textContent=d.t;$('#pvs').textContent=d.s;$('#epv').dir=EL==='he'?'rtl':'ltr'}
+$('#etitle').addEventListener('input',e=>{les[EL].t=e.target.value;$('#pvt').textContent=e.target.value;resetPub()});
+$('#esum').addEventListener('input',e=>{les[EL].s=e.target.value;$('#pvs').textContent=e.target.value;resetPub()});
+document.querySelectorAll('#elang button').forEach(b=>b.addEventListener('click',()=>{EL=b.dataset.l;document.querySelectorAll('#elang button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLesson()}));
+$('#upbtn').addEventListener('click',()=>{$('#upst').textContent='✓ parting-basics.mp4 · 48 MB · uploaded to Wix Media';$('#upst').style.color='var(--ok)'});
+function resetPub(){$('#pubst').textContent='Unsaved changes';$('#pubp').disabled=true;$('#envtag').textContent='Staging'}
+$('#pubs').addEventListener('click',()=>{$('#pubst').textContent='✓ Published to Staging';$('#pubp').disabled=false});
+$('#pubp').addEventListener('click',()=>{$('#pubst').textContent='✓ Live on Production';$('#envtag').textContent='Production';$('#envtag').className='tag new'});
+renderLesson();
+const qs=[['Where should a parting-off tool be positioned relative to the center line?','Exactly on center height','On-center height gives stable cutting and no leftover pip.'],['What is the main purpose of coolant in parting?','Chip evacuation and tool life','Directed coolant clears chips and extends tool life.'],['Which setup factor most affects stability?','Minimal tool overhang','A short overhang reduces vibration.']];
+function renderQ(){$('#qlist').innerHTML=qs.map((q,i)=>`<div class="qi"><b>${i+1}. ${q[0].replace(/</g,'&lt;')}</b><span class="ok">✓ ${q[1].replace(/</g,'&lt;')}</span> · <span class="muted">${q[2].replace(/</g,'&lt;')}</span></div>`).join('')}
+$('#qbtn').addEventListener('click',()=>{const t=$('#qt').value.trim(),a=$('#qa').value.trim();if(!t||!a)return;qs.push([t,a,$('#qe').value.trim()||'—']);['#qt','#qa','#qe'].forEach(x=>$(x).value='');renderQ()});
+$('#pm').addEventListener('input',e=>$('#pmv').textContent=e.target.value+'%');
+renderQ();
+const mails={en:{welcome:['Welcome to ISCAR Academy','Hi {n},\nYour account is ready. Explore our courses and start learning in your own language.','Browse courses'],enroll:['You are enrolled in Parting','Hi {n},\nYou are enrolled in Parting (Beginner, 1.5h). Your first lesson is waiting.','Start learning'],remind:['Continue where you left off','Hi {n},\nYou completed 3 of 7 lessons in Parting. Pick up with Lesson 4.','Continue course'],cert:['Congratulations, your certificate is ready','Hi {n},\nYou completed Parting. Your certificate no. ISC-2027-004217 is attached and can be verified online.','Download certificate']},
+he:{welcome:['ברוכים הבאים ל-ISCAR Academy','שלום {n},\nהחשבון שלך מוכן. אפשר לעיין בקורסים ולהתחיל ללמוד בשפה שלך.','לקורסים'],enroll:['נרשמת לקורס Parting','שלום {n},\nנרשמת לקורס Parting (מתחילים, 1.5 שעות). השיעור הראשון מחכה לך.','להתחלת הלימוד'],remind:['ממשיכים מאיפה שעצרת','שלום {n},\nהשלמת 3 מתוך 7 שיעורים בקורס Parting. השיעור הבא: שיעור 4.','להמשך הקורס'],cert:['מזל טוב, התעודה שלך מוכנה','שלום {n},\nסיימת את הקורס Parting. תעודה מספר ISC-2027-004217 מצורפת וניתנת לאימות מקוון.','להורדת התעודה']},
+de:{welcome:['Willkommen bei ISCAR Academy','Hallo {n},\nIhr Konto ist bereit. Entdecken Sie unsere Kurse und lernen Sie in Ihrer Sprache.','Kurse ansehen'],enroll:['Sie sind für Abstechen angemeldet','Hallo {n},\nSie sind für den Kurs Abstechen (Einsteiger, 1,5 Std.) angemeldet. Die erste Lektion wartet.','Lernen starten'],remind:['Machen Sie dort weiter, wo Sie aufgehört haben','Hallo {n},\nSie haben 3 von 7 Lektionen abgeschlossen. Weiter mit Lektion 4.','Kurs fortsetzen'],cert:['Glückwunsch, Ihr Zertifikat ist fertig','Hallo {n},\nSie haben den Kurs abgeschlossen. Zertifikat Nr. ISC-2027-004217 ist angehängt und online prüfbar.','Zertifikat laden']}};
+let ML='en',MT='welcome';
+function renderMail(){const m=mails[ML][MT];$('#msub').textContent=m[0];$('#mbody').textContent=m[1].replace('{n}',ML==='he'?'דנה':'Sam');$('#mcta').textContent=m[2];$('#mail').dir=ML==='he'?'rtl':'ltr'}
+document.querySelectorAll('#mlang button').forEach(b=>b.addEventListener('click',()=>{ML=b.dataset.l;document.querySelectorAll('#mlang button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMail()}));
+document.querySelectorAll('#mtype .pill').forEach(b=>b.addEventListener('click',()=>{MT=b.dataset.m;document.querySelectorAll('#mtype .pill').forEach(x=>x.classList.toggle('on',x===b));renderMail()}));
+renderMail();
+
+/* ---------- gantt ---------- */
+const rows=[
+ ['PHASE 1 · אפיון ותשתית'],
+ ['Kickoff ואפיון','w',1,2],['חומרים מ-ISCAR','c',1,2],['תשתית, Staging ו-Production','w',1,3],['כניסה (SSO) ושפות','w',3,4],['תרגומים לשפות ההשקה','c',4,8],
+ ['PHASE 2 · בנייה'],
+ ['חוויית למידה, חידונים ותעודות','w',3,7],['דאשבורד ניהול ומיילים','w',4,7],
+ ['PHASE 3 · הגירת תוכן'],
+ ['סקריפטי הגירה','w',3,5],['הגירת 8 קורסים והפניות 301','w',5,7],
+ ['PHASE 4 · בדיקות והשקה'],
+ ['ביצועים, SEO, נגישות ו-QA','w',7,8],['UAT וביקורת נגישות (ISCAR)','c',8,9],['השקה והדרכה','w',9,9]];
+const msAt={'Kickoff ואפיון':[2,'M1'],'כניסה (SSO) ושפות':[4,'M2'],'דאשבורד ניהול ומיילים':[7,'M3'],'הגירת 8 קורסים והפניות 301':[7,'M4'],'השקה והדרכה':[9,'M5']};
+const g=$('#gantt');let h='<div></div>';for(let i=1;i<=9;i++)h+=`<div class="h">W${i}</div>`;
+rows.forEach(r=>{
+  if(r.length===1){h+=`<div class="ph-row">${r[0]}</div>`;return}
+  h+=`<div class="rl"><i style="background:${r[1]==='w'?'#22A7E0':'#FFC400'}"></i>${r[0]}</div>`;
+  for(let w=1;w<=9;w++){let c='';
+    if(w>=r[2]&&w<=r[3]){c=`<div class="bar3" style="background:${r[1]==='w'?'#22A7E0':'#FFC400'};${w===r[2]?'inset-inline-start:3px;border-start-start-radius:6px;border-end-start-radius:6px;':''}${w===r[3]?'inset-inline-end:3px;border-start-end-radius:6px;border-end-end-radius:6px;':''}"></div>`}
+    if(msAt[r[0]]&&msAt[r[0]][0]===w)c+=`<div class="ms" style="inset-inline-start:calc(50% - 9px)" title="${msAt[r[0]][1]}"></div>`;
+    h+=`<div class="cell">${c}</div>`}
+});
+g.innerHTML=h;
+
+/* ---------- milestones ---------- */
+const ms=[
+ ['M1','אפיון מאושר','סדנת אפיון, מיפוי תהליכים, מסמך אפיון פונקציונלי וטכני, וחומרי ISCAR התקבלו','סוף שבוע 2','#0B79AE','אפיון ותוכנית עבודה מאושרים'],
+ ['M2','תשתית, כניסה ושפות','Wix Headless עם Staging ו-Production, מודל נתונים ב-CMS, כניסה עם זהות ISCAR, ותשתית ל-20 שפות','שבוע 4','#3B7FD8','הסביבות, הכניסה והשפות עובדים ב-Staging'],
+ ['M3','בנייה: חוויית הלמידה והניהול','קטלוג, קורס, מסלולי למידה, נגן, חידונים, תעודות, פרופיל, ספרייה, דאשבורד ניהול ומיילים','שבוע 7','#6D5BD0','עבר QA פונקציונלי לפי נהלי Wix'],
+ ['M4','הגירת תוכן','סקריפטי הגירה, 8 קורסים כולל שיעורים, מדיה וסרטונים ושאלות, והפניות 301','שבוע 7','#8a6bd0','התוכן הקיים זמין ב-Staging; הפניות מוכנות'],
+ ['M5','השקה, הדרכה ומסירה','ביצועים ו-SEO, נגישות, QA ו-UAT, עלייה ל-lms.iscar.com, הדרכה, תיעוד ו-30 יום אחריות','שבוע 9','#C99700','השקה עם SSL ומשוב UAT מוטמע']];
+$('#stack').innerHTML=ms.map((m,i)=>`<button data-i="${i}" style="flex:1;background:${m[4]}" aria-label="${m[0]} ${m[1]}">${m[0]} · ${m[3]}</button>`).join('');
+$('#ptb').innerHTML=ms.map((m,i)=>`<tr class="row" data-i="${i}"><td><div class="m"><i style="background:${m[4]}">${m[0]}</i>${m[1]}</div></td><td>${m[2]}<span class="acc">קבלה: ${m[5]}</span></td><td>${m[3]}</td></tr>`).join('');
+function hl(i){document.querySelectorAll('#ptb tr').forEach((r,j)=>r.classList.toggle('on',i===j));document.querySelectorAll('#stack button').forEach((r,j)=>r.classList.toggle('on',i===j))}
+document.querySelectorAll('#ptb tr,#stack button').forEach(n=>{n.addEventListener('mouseenter',()=>hl(+n.dataset.i));n.addEventListener('click',()=>hl(+n.dataset.i));n.addEventListener('mouseleave',()=>hl(-1))});
+</script>
+</body>
+</html>
