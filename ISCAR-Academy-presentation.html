@@ -383,8 +383,62 @@ table.t td button:hover{background:var(--chip)}
  .steps{grid-template-columns:1fr}.step::before{display:none}
  .bar .pg{display:none}.sec{min-height:auto}
  .pt thead{display:none}.pt tr{display:block;padding:8px 0}.pt td{display:block;border:0;padding:4px 16px}
- .adm{grid-template-columns:1fr}.adm aside{display:none}.ed{grid-template-columns:1fr}
+ .adm{grid-template-columns:1fr}.ed{grid-template-columns:1fr}
 }
+
+/* ---- mobile ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none;font-size:12.5px;color:var(--cyan-ink);margin-top:8px;font-weight:700}
+.archm{display:none}
+.stack{height:auto;min-height:56px}
+.stack button{padding:8px 2px;line-height:1.25}
+.stack button small{display:block;font-weight:500;font-size:11.5px}
+@media (max-width:720px){
+ body{font-size:16px}
+ .sec{padding:32px max(4.5vw,16px)}
+ .bar-in{gap:12px;height:54px}.bar img{height:22px}
+ .head h2{font-size:clamp(25px,7.2vw,32px)}
+ .hero h1{font-size:clamp(34px,10.5vw,46px);margin-top:22px}
+ .hero svg{max-width:340px;margin-inline:auto}
+ .hint{display:none}
+ .arch svg{display:none}
+ .archm{display:grid;gap:6px;padding:6px}
+ .am{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted);background:#fff}
+ .am b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+ .am.fr{border-color:var(--cyan);border-width:2px}
+ .am.dk{background:var(--navy);border-color:var(--navy);color:#B8C3E6}.am.dk b{color:#fff}
+ .am.ds{border-style:dashed}
+ .am.ed{background:var(--yel-soft);border-color:#F3DD8A}
+ .am .yb{display:inline-block;margin-top:6px;background:var(--yel);color:#2b2100;font-weight:800;border-radius:6px;padding:2px 8px;font-size:12.5px}
+ .aa{text-align:center;color:var(--cyan-ink);font-weight:800;font-size:18px;line-height:1}
+ .swipe{display:block}
+ .cmp{min-width:640px}
+ .tscroll .t{min-width:560px}
+ .gantt{padding:12px 10px}
+ .adm aside{display:flex;gap:6px;overflow-x:auto;padding:10px;scrollbar-width:none}
+ .adm aside b{display:none}
+ .adm aside button{width:auto;flex:none;white-space:nowrap;padding:9px 14px;font-size:13.5px}
+ .adm main{padding:14px 12px}
+ .adm .top{flex-wrap:wrap;gap:8px}
+ .win .chrome{flex-wrap:wrap;gap:8px}.win .url{flex-basis:100%;order:3;font-size:11.5px}
+ .app{padding:14px 12px;min-height:0}
+ .pill,.lang button,.tabs button{min-height:38px}
+ .lang button{padding:4px 10px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.tabs button{flex:none}
+ .qadd{grid-template-columns:1fr}.qadd input:nth-child(3){grid-column:auto}
+ .ahead h4{font-size:19px}.srch{min-width:0;width:100%}
+ .cp h4{font-size:24px}
+ .stack button{font-size:12.5px}.stack button small{font-size:10.5px}
+ .pt td{padding:4px 16px}
+ .terms .card,.need,.ph,.idea,.wy,.co,.insc{padding-inline:18px}
+ .deadline{flex-direction:column;gap:6px;text-align:center}
+ .white{grid-template-columns:1fr;text-align:center}.white svg{margin-inline:auto}
+ .tot .big{font-size:48px}
+ .mail{padding:14px}
+ .ed2{gap:12px}
+}
+@media (max-width:380px){.cg{grid-template-columns:1fr}.hero h1{font-size:34px}}
 @media print{.bar{display:none}.sec{min-height:auto;break-after:page}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -624,7 +678,7 @@ table.t td button:hover{background:var(--chip)}
         <!-- p1 -->
         <div class="ap on" id="p1">
           <div class="top"><h4>Courses · Language coverage</h4><button class="btn sm" id="newc">+ New course</button></div>
-          <table class="t" id="cov"></table>
+          <div class="tscroll"><table class="t" id="cov"></table></div>
           <div class="leg"><span><i class="dot p"></i>פורסם</span><span><i class="dot d"></i>טיוטה / בתרגום</span><span><i class="dot m"></i>חסר</span><span class="tip">לחצו על תא כדי לשנות סטטוס</span><span id="covs" style="margin-inline-start:auto;font-weight:700;color:var(--ink)"></span></div>
         </div>
         <!-- p2 -->
@@ -670,6 +724,18 @@ table.t td button:hover{background:var(--chip)}
   <div class="head rv"><div class="kick">ארכיטקטורה</div><h2>Wix Headless: חופש בחזית, יציבות בליבה</h2>
   <p>ה-<span class="en">Front-end</span> נבנה בחופשיות לפי מערכת העיצוב של ISCAR, והליבה (נתונים, משתמשים, מיילים, ניהול) יושבת על <span class="en">Wix Enterprise</span> שכבר קיים.</p></div>
   <div class="card arch rv">
+  <div class="archm" aria-label="תרשים ארכיטקטורה">
+    <div class="am"><b>משתמשים</b>מפעילי CNC · מהנדסי ייצור · מפיצים</div>
+    <div class="aa">⇅</div>
+    <div class="am fr"><b>ISCAR Academy · lms.iscar.com</b>חזית Headless: קטלוג, נגן שיעור, חידונים, תעודות, פרופיל · 20 שפות, RTL ו-hreflang · SEO, ביצועים ונגישות WCAG AA</div>
+    <div class="aa">⇅</div>
+    <div class="am dk"><b>Wix Enterprise (קיים) · Staging + Production</b>Wix CMS: קורסים, שיעורים, שאלות, התקדמות<br>משתמשים והרשמות (יצירה אוטומטית בכניסה ראשונה)<br>מיילים אוטומטיים ודאשבורד ניהול<br><span class="yb">ללא עלות רישיון נוספת</span></div>
+    <div class="aa">⇅</div>
+    <div class="am ed"><b>צוות תוכן</b>מנהל קורסים, שפות וסרטונים מהדאשבורד</div>
+    <div class="am ds"><b>מערכת הזהות של ISCAR</b>כניסה אחודה: OIDC / OAuth 2.0 / SAML (נקבע באפיון)</div>
+    <div class="am fr"><b>Wix Media · סרטונים</b>העלאה וניהול מהדאשבורד</div>
+    <div class="am ds"><b>הפניות 301</b>מ-iscar.com/lms הישן לכתובות החדשות</div>
+  </div>
   <svg viewBox="0 0 1100 520" role="img" aria-label="תרשים ארכיטקטורה: לומדים, חזית Headless, ליבת Wix Enterprise, מערכת הזהות של ISCAR, מדיה והפניות מהאתר הישן" font-family="Heebo,Arial">
     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0B79AE"/></marker></defs>
     <!-- users (right) -->
@@ -711,9 +777,10 @@ table.t td button:hover{background:var(--chip)}
     <g stroke="#0B79AE" stroke-width="2" fill="none" marker-start="url(#ar)"><path d="M556 255 L484 255"/><path d="M898 255 L834 255"/></g>
     <path d="M990 432 L990 486 L330 486 L330 434" stroke="#B88F00" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="660" y="478" text-anchor="middle" font-size="12" fill="#7A5B00">ניהול תוכן, קורסים ושפות בדאשבורד</text>
   </svg></div>
-  <div class="rv" style="margin-top:22px">
+  <div class="rv tscroll" style="margin-top:22px">
   <table class="cmp"><thead><tr><th>קריטריון (הערכה מקצועית)</th><th>LMS מדף (SaaS)</th><th>המערכת הנוכחית (WordPress)</th><th class="us">Wix Headless על ה-Enterprise של ISCAR</th></tr></thead>
     <tbody><tr><td><b>שליטה בעיצוב ובמותג</b></td><td><span class="r">●●○</span><small>תבניות מוגבלות</small></td><td><span class="r">●●●</span><small>שליטה מלאה, באחריות הצוות</small></td><td class="us"><span class="r">●●●</span><small>מימוש מלא של מערכת העיצוב</small></td></tr><tr><td><b>אבטחה ותחזוקה</b></td><td><span class="r">●●●</span><small>באחריות הספק</small></td><td><span class="r">●○○</span><small>עדכונים, תוספים ואחסון באחריות הצוות</small></td><td class="us"><span class="r">●●●</span><small>מנוהל על ידי Wix</small></td></tr><tr><td><b>ניהול תוכן ללא מפתח</b></td><td><span class="r">●●●</span><small>מובנה</small></td><td><span class="r">●●○</span><small>תלוי במבנה ובתוספים</small></td><td class="us"><span class="r">●●●</span><small>דפי דאשבורד ייעודיים</small></td></tr><tr><td><b>20 שפות, RTL ו-hreflang</b></td><td><span class="r">●●○</span><small>לרוב דורש תוספים או סיוע ספק</small></td><td><span class="r">●○○</span><small>דורש תוספים ופיתוח</small></td><td class="us"><span class="r">●●●</span><small>מובנה במודל הנתונים</small></td></tr><tr><td><b>כניסה עם זהות ארגונית</b></td><td><span class="r">●●○</span><small>לרוב בחבילות מתקדמות</small></td><td><span class="r">●●○</span><small>אפשרי בפיתוח ובתחזוקה</small></td><td class="us"><span class="r">●●●</span><small>OIDC / OAuth / SAML</small></td></tr><tr><td><b>יכולות חדשות (AI, QR, קטלוג)</b></td><td><span class="r">●○○</span><small>תלוי בפיתוח הספק</small></td><td><span class="r">●●○</span><small>אפשרי, בפיתוח ותחזוקה</small></td><td class="us"><span class="r">●●●</span><small>API פתוח וקוד מותאם בחזית</small></td></tr></tbody></table></div>
+  <p class="swipe">גללו הצידה כדי לראות את כל העמודות ←</p>
 </div></section>
 
 <!-- 9 IDEAS -->
@@ -750,7 +817,7 @@ table.t td button:hover{background:var(--chip)}
   <div class="head rv"><div class="kick">לוח זמנים</div><h2>9 שבועות מההתנעה ועד עלייה לאוויר</h2>
   <p>המסלול תלוי בשיתוף פעולה בנקודות קבועות: חומרים בשבוע 1, פרטי כניסה בשבוע 2 ותרגומים מהשבוע ה-4.</p></div>
   <div class="card gantt rv"><div class="g" id="gantt"></div>
-    <div class="gl"><span><i style="background:#22A7E0"></i>עבודת הצוות</span><span><i style="background:#FFC400"></i>אחריות ISCAR</span><span><i style="background:#FFC400;transform:rotate(45deg);width:10px"></i>אבן דרך לתשלום</span></div></div>
+    <p class="swipe">גללו הצידה כדי לראות את כל השבועות ←</p><div class="gl"><span><i style="background:#22A7E0"></i>עבודת הצוות</span><span><i style="background:#FFC400"></i>אחריות ISCAR</span><span><i style="background:#FFC400;transform:rotate(45deg);width:10px"></i>אבן דרך לתשלום</span></div></div>
   <div class="dep rv">
     <div class="card"><b>WEEK 1</b>מערכת העיצוב + ייצוא מהמערכת הקיימת (תוכן, מדיה, שאלות)</div>
     <div class="card"><b>WEEK 2</b>פרטי כניסה למערכת הזהות ומשתמשי בדיקה לכל סוג משתמש</div>
@@ -918,7 +985,7 @@ const ms=[
  ['M3','בנייה: חוויית הלמידה והניהול','קטלוג, קורס, מסלולי למידה, נגן, חידונים, תעודות, פרופיל, ספרייה, דאשבורד ניהול ומיילים','שבוע 7','#6D5BD0','עבר QA פונקציונלי לפי נהלי Wix'],
  ['M4','מיגרציית תוכן','סקריפטי מיגרציה, 8 קורסים כולל שיעורים, מדיה וסרטונים ושאלות, והפניות 301','שבוע 7','#8a6bd0','התוכן הקיים זמין ב-Staging; הפניות מוכנות'],
  ['M5','השקה, הדרכה ומסירה','ביצועים ו-SEO, נגישות, QA ו-UAT, עלייה ל-lms.iscar.com, הדרכה, תיעוד ו-30 יום אחריות','שבוע 9','#C99700','השקה עם SSL ומשוב UAT מוטמע']];
-$('#stack').innerHTML=ms.map((m,i)=>`<button data-i="${i}" style="flex:1;background:${m[4]}" aria-label="${m[0]} ${m[1]}">${m[0]} · ${m[3]}</button>`).join('');
+$('#stack').innerHTML=ms.map((m,i)=>`<button data-i="${i}" style="flex:1;background:${m[4]}" aria-label="${m[0]} ${m[1]}">${m[0]}<small>${m[3]}</small></button>`).join('');
 $('#ptb').innerHTML=ms.map((m,i)=>`<tr class="row" data-i="${i}"><td><div class="m"><i style="background:${m[4]}">${m[0]}</i>${m[1]}</div></td><td>${m[2]}<span class="acc">קבלה: ${m[5]}</span></td><td>${m[3]}</td></tr>`).join('');
 function hl(i){document.querySelectorAll('#ptb tr').forEach((r,j)=>r.classList.toggle('on',i===j));document.querySelectorAll('#stack button').forEach((r,j)=>r.classList.toggle('on',i===j))}
 document.querySelectorAll('#ptb tr,#stack button').forEach(n=>{n.addEventListener('mouseenter',()=>hl(+n.dataset.i));n.addEventListener('click',()=>hl(+n.dataset.i));n.addEventListener('mouseleave',()=>hl(-1))});
